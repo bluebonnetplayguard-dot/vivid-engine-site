@@ -43,3 +43,12 @@
 .ct-review{padding:10px 14px;border:1px solid rgba(255,210,122,.45);border-radius:10px;background:rgba(255,210,122,.06);color:#f5e2b8;font-size:.9rem}
 .ct-legal .ct-section p{max-width:75ch;margin-bottom:10px!important}
 .ct-bullets{margin:0;padding-left:20px;display:grid;gap:6px;max-width:75ch}
+.ct-media{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.ct-media figure{margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--deep)}
+.ct-media video,.ct-media img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--panel)}
+.ct-media figcaption{padding:10px 14px;font-size:.9rem;color:var(--muted)}
+.ct-steps span{color:var(--muted)}
+.ct-faq{margin:0;display:grid;gap:10px;max-width:80ch}
+.ct-faq div{padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.ct-faq dt{font-weight:700;color:var(--chrome)}
+.ct-faq dd{margin:6px 0 0;color:var(--text)}

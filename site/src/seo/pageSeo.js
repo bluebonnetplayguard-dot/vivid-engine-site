@@ -48,7 +48,14 @@ function servicePage(slug) {
   const s = serviceBySlug(slug);
   if (!s) return null;
   return { path: s.path, title: t(s.title), description: s.description, noindex: false,
-    content: { h1: s.h1, blocks: [{ paragraphs: s.intro }, { h2: 'What you get', items: s.points.map(p => ({ title: p.title, text: p.text })) }, { h2: 'Pricing', paragraphs: [s.priceNote] }] } };
+    content: { h1: s.h1, blocks: [
+      { paragraphs: s.intro },
+      { h2: 'What you get', items: s.points.map(p => ({ title: p.title, text: p.text })) },
+      ...(s.steps?.length ? [{ h2: 'How it works', items: s.steps.map(p => ({ title: p.title, text: p.text })) }] : []),
+      ...(s.credentials?.length ? [{ h2: 'Licensed and covered', items: s.credentials.map(c => ({ title: c })) }] : []),
+      { h2: 'Pricing', paragraphs: [s.priceNote || 'Every project is quoted after a free consultation, and nothing starts until you approve a written quote.'] },
+      ...(s.faqs?.length ? [{ h2: 'Questions', items: s.faqs.map(f => ({ title: f.q, text: f.a })) }] : []),
+    ] } };
 }
 
 function areaPage(slug) {
@@ -66,7 +73,7 @@ function legalPage(slug) {
 }
 
 const HUBS = {
-  '/services': () => ({ path: '/services', title: t('Services: Websites, Apps, POS, SEO, Video & AI'), description: 'Websites, apps, business tools, local search, video and AI help, from one local team. Free consultation and a written quote before work starts.', content: { h1: 'Services', blocks: [{ items: SERVICES.map(s => ({ title: s.name, text: s.short })) }] } }),
+  '/services': () => ({ path: '/services', title: t('Services: Websites, Drone Video, Ads, Apps & SEO'), description: 'Websites, drone video, custom ads, apps, business tools, local search and AI help, from one local team. Free consultation and a written quote first.', content: { h1: 'Services', blocks: [{ items: SERVICES.map(s => ({ title: s.name, text: s.short })) }] } }),
   '/areas': () => ({ path: '/areas', title: t('Service Areas: Houston, SE Texas & SW Louisiana'), description: `Websites, apps and AI tools for businesses in ${AREAS.map(a => a.city).join(', ')}. In-person consultations.`, content: { h1: 'Service areas', blocks: [{ items: AREAS.map(a => ({ title: `${a.city}, ${a.state}`, text: `${a.county} · ${a.region}` })) }] } }),
   '/local': () => ({ path: '/local', title: t('Local Businesses: Houston, SE Texas & SW Louisiana'), description: 'Find local businesses by city and category, and ask Vivid AI Search for recommendations with sources. Partner listings are always labeled.', content: { h1: 'Local businesses', blocks: [{ paragraphs: [PARTNER_DISCLOSURE] }, { items: LOCAL_CATEGORIES.map(c => ({ title: c.name })) }] } }),
   '/legal': () => ({ path: '/legal', title: t('Legal'), description: 'Terms, privacy, acceptable use, refunds, partner advertising, cookies, accessibility, copyright and the AI disclaimer.', content: { h1: 'Legal', blocks: [{ items: LEGAL.map(d => ({ title: d.title, text: d.description })) }] } }),

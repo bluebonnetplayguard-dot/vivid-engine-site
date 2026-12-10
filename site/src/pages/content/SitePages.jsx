@@ -25,7 +25,7 @@ const wa = (placement, message) => <p className="ct-wa">Questions? <WhatsAppLink
 export function ServicesHub() {
   return <main className="ct-wrap">
     <SEO {...seoProps('/services')} />
-    <header className="ct-head"><h1>Services</h1><p>Websites, apps, business tools, local search, video and AI help, from one local team. Every project starts with a free consultation and a written quote.</p>
+    <header className="ct-head"><h1>Services</h1><p>Websites, drone video, custom ads, apps, business tools, local search and AI help, from one local team. Every project starts with a free consultation and a written quote.</p>
       <div className="ct-ctas"><Link className="engine-button engine-primary" to="/quote">Get a quote</Link><Link className="engine-button engine-outline" to="/pricing">See pricing</Link></div></header>
     <ul className="ct-items">{SERVICES.map(s => <li key={s.slug}><Link to={s.path}><b>{s.name}</b><span>{s.short}</span></Link></li>)}</ul>
     {wa('services', 'Hi Vivid Engine, I have a question about your services: ')}
@@ -36,17 +36,47 @@ export function ServicePage() {
   const { slug } = useParams();
   const s = serviceBySlug(slug);
   if (!s) { const other = SERVICES.find(x => x.slug === slug); return <Navigate to={other ? other.path : '/services'} replace />; }
+  const samples = s.samples || [];
+  const credentials = s.credentials || [];
+  const related = (s.related || []).map(r => SERVICES.find(x => x.slug === r)).filter(Boolean);
+  const schema = serviceSchema(s);
   return <main className="ct-wrap">
-    <SEO {...seoProps(s.path)} />
+    <SEO {...seoProps(s.path)} schema={schema} />
     <header className="ct-head"><h1>{s.h1}</h1>{s.intro.map(p => <p key={p.slice(0, 20)}>{p}</p>)}
-      <div className="ct-ctas"><Link className="engine-button engine-primary" to={`/quote?plan=${s.slug}`}>Get a quote</Link><Link className="engine-button engine-outline" to={s.pricingPath}>See pricing</Link></div></header>
+      <div className="ct-ctas"><Link className="engine-button engine-primary" to={`/quote?plan=${s.slug}`}>Get a quote</Link>
+        {s.pricingPath ? <Link className="engine-button engine-outline" to={s.pricingPath}>See pricing</Link>
+          : <Link className="engine-button engine-outline" to={`/consultation?plan=${s.slug}`}>Book a free consultation</Link>}</div></header>
     <section className="ct-section" aria-labelledby="svc-what"><h2 id="svc-what">What you get</h2>
       <ul className="ct-items">{s.points.map(p => <li key={p.title}><div><b>{p.title}</b><span>{p.text}</span></div></li>)}</ul></section>
-    <section className="ct-section" aria-labelledby="svc-price"><h2 id="svc-price">Pricing</h2><p>{s.priceNote} <Link to={s.pricingPath} className="ct-link">Full pricing</Link>.</p></section>
+    {samples.length > 0 && <section className="ct-section" aria-labelledby="svc-work"><h2 id="svc-work">Recent work</h2>
+      <ul className="ct-media">{samples.map(m => <li key={m.src}><figure>
+        {m.kind === 'video'
+          ? <video src={m.src} poster={m.poster} controls muted playsInline preload="none" aria-label={m.title} />
+          : <img src={m.src} alt={m.alt || m.title} loading="lazy" decoding="async" />}
+        <figcaption>{m.title}</figcaption></figure></li>)}</ul></section>}
+    {s.steps?.length > 0 && <section className="ct-section" aria-labelledby="svc-how"><h2 id="svc-how">How it works</h2>
+      <ol className="ct-steps">{s.steps.map((st, i) => <li key={st.title}><b>{i + 1}. {st.title}</b> <span>{st.text}</span></li>)}</ol></section>}
+    {credentials.length > 0 && <section className="ct-section" aria-labelledby="svc-cred"><h2 id="svc-cred">Licensed and covered</h2>
+      <ul className="ct-bullets">{credentials.map(c => <li key={c}>{c}</li>)}</ul></section>}
+    <section className="ct-section" aria-labelledby="svc-price"><h2 id="svc-price">Pricing</h2>
+      {s.priceNote ? <p>{s.priceNote} {s.pricingPath && <><Link to={s.pricingPath} className="ct-link">Full pricing</Link>.</>}</p>
+        : <p>Every project is quoted after a free consultation, and nothing starts until you approve a written quote. <Link to={`/quote?plan=${s.slug}`} className="ct-link">Request a quote</Link>.</p>}</section>
+    {s.faqs?.length > 0 && <section className="ct-section" aria-labelledby="svc-faq"><h2 id="svc-faq">Questions</h2>
+      <dl className="ct-faq">{s.faqs.map(f => <div key={f.q}><dt>{f.q}</dt><dd>{f.a}</dd></div>)}</dl></section>}
     <section className="ct-section" aria-labelledby="svc-areas"><h2 id="svc-areas">Where we work</h2>
       <ul className="vh-areas">{AREAS.map(a => <li key={a.slug}><Link to={`/areas/${a.slug}`}>{a.city}, {a.state}</Link></li>)}</ul></section>
+    {related.length > 0 && <section className="ct-section" aria-labelledby="svc-related"><h2 id="svc-related">Pairs well with</h2>
+      <ul className="ct-items">{related.map(r => <li key={r.slug}><Link to={r.path}><b>{r.name}</b><span>{r.short}</span></Link></li>)}</ul></section>}
     {wa(`service-${s.slug}`, `Hi Vivid Engine, I have a question about ${s.name}: `)}
   </main>;
+}
+
+// Service and FAQ structured data for a service page (the business itself is added by <SEO />).
+function serviceSchema(s) {
+  const graph = [{ '@type': 'Service', name: s.name, serviceType: s.name, description: s.description, url: BUSINESS.domain + s.path,
+    provider: { '@id': `${BUSINESS.domain}/#business` }, areaServed: AREAS.map(a => ({ '@type': 'City', name: `${a.city}, ${a.state}` })) }];
+  if (s.faqs?.length) graph.push({ '@type': 'FAQPage', mainEntity: s.faqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
+  return { '@context': 'https://schema.org', '@graph': graph };
 }
 
 // ---------- Areas ----------
