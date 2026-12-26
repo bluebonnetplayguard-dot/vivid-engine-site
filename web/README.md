@@ -24,14 +24,13 @@ Gulf blue `#0025D5`, night water `#090E2E`, morning sky `#CDE3FD`, spoonbill pin
 
 The pictures were made with Canva's AI image tool for this site. They are illustrations. The footer says so, and they must not be presented as client work. The files here are Canva previews enlarged to twice their size. For the sharpest result, download the full-size pages from the Canva design and replace `town.webp` (1200x1200), `websites.webp`, `drone.webp` and `ads.webp` (1200x900).
 
-## Before going live (owner decides each one)
-1. Confirm the phone number (`site/src/config/business.ts`).
-2. Read the privacy and terms pages. They are cut down from earlier drafts that were never marked as reviewed.
-3. Create the free KV storage for quote requests, then add its id to `wrangler.jsonc`. Without it the form does not claim success. It offers WhatsApp instead.
-4. Optional: set `SENDGRID_API_KEY`, `LEAD_FROM` and `LEAD_TO` so each request is also emailed.
-5. Merge to `main`. The Cloudflare Worker `vivid-engine-site` builds from `main`.
-6. Attach `vividenginesolutions.com` to that Worker. This replaces the old server address in DNS. Leave the mail (MX) and other text records alone. Add a free redirect rule from `www` to the main address.
-7. Send a test request, check it is saved, then check the site on a phone.
+## How it is live
+Launched December 26, 2026 on the owner's word. A push to `main` builds and publishes through the Cloudflare Worker `vivid-engine-site`.
+- `vividenginesolutions.com` is attached to that Worker. One redirect rule sends `www` and plain http to the https address. Mail records were left alone.
+- Quote requests are saved in the KV storage `vivid-engine-leads`, one entry each, named by time (Cloudflare dashboard, Storage and databases, KV).
+- No alert goes out yet. To email each request, set `SENDGRID_API_KEY` (secret), `LEAD_FROM` and `LEAD_TO` on the Worker.
+
+Still for the owner: confirm the phone number (`site/src/config/business.ts`), and read the privacy and terms pages, which are cut down from drafts that were never marked as reviewed.
 
 ## What the old app did that this site does not
 Client sign-in and portal, AI search, video studio, online checkout, and any leads or accounts saved in the old database. Those need the old backend and its data.

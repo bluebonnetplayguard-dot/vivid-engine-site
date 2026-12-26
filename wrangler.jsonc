@@ -1,5 +1,5 @@
 {
-  // Vivid Engine website on Cloudflare Workers (free plan). Goes live only when it is merged to main and the domain is attached.
+  // Vivid Engine website on Cloudflare Workers (free plan). Every push to main goes live.
   // See web/README.md for the go-live and rollback steps.
   "$schema": "https://unpkg.com/wrangler/config-schema.json",
   "name": "vivid-engine-site",
@@ -7,7 +7,7 @@
   "compatibility_date": "2026-12-01",
   "workers_dev": false,
   "assets": { "directory": "./web/public", "binding": "ASSETS", "html_handling": "auto-trailing-slash", "not_found_handling": "404-page", "run_worker_first": ["/api/*"] },
-  "observability": { "enabled": true }
-  // GO-LIVE: add the LEADS storage here before launch, or the quote form will send people to WhatsApp instead:
-  // "kv_namespaces": [{ "binding": "LEADS", "id": "<id of the new storage>" }]
+  "observability": { "enabled": true },
+  // Every quote request from the contact form is saved here (storage "vivid-engine-leads").
+  "kv_namespaces": [{ "binding": "LEADS", "id": "3b1bf8304f7f44d1bd0f59c68bcbbfa5" }]
 }
