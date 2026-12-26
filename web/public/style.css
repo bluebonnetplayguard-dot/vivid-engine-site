@@ -94,7 +94,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .m-ads div:nth-child(2){background:var(--pink);font-size:18px}.m-ads div:nth-child(3){background:var(--sky)}
 @media(max-width:1179px){
   .say,.eg{width:auto;max-width:680px}
-  .town{position:relative;height:auto;width:min(760px,calc(100% + var(--pad)));margin:-60px calc(var(--pad)*-1) 0 auto}
+  .town{position:relative;height:auto;width:min(760px,calc(100% + var(--pad)));margin:-24px calc(var(--pad)*-1) 0 auto}.town>img{-webkit-mask:linear-gradient(90deg,transparent 8%,#000 26%),linear-gradient(transparent,#000 16%,#000 86%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent 8%,#000 26%),linear-gradient(transparent,#000 16%,#000 86%,transparent);mask-composite:intersect}
   .eg{margin-top:-12px}
 }
 @media(max-width:860px){
