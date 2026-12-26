@@ -95,7 +95,7 @@ const plan = p => `<div><h3>${e(p.name)}</h3><p class="fig">${p.startingFrom ? '
 // The nine cities at their real positions, with the I-10 cities joined.
 const LNG = [-96.35, -91.7], LAT = [30.42, 29.38];
 const at = c => [(c.lng - LNG[0]) / (LNG[1] - LNG[0]) * 100, (LAT[0] - c.lat) / (LAT[0] - LAT[1]) * 100];
-const side = { katy: 'l', 'sugar-land': 'l', winnie: 'u', beaumont: 'u', 'lake-charles': 'u', lafayette: 'u' };
+const side = { katy: 'l', 'sugar-land': 'l', winnie: 'd', houston: 'u', beaumont: 'u', 'lake-charles': 'u', lafayette: 'u' };
 const map = now => {
   const road = ['katy', 'houston', 'winnie', 'beaumont', 'lake-charles', 'lafayette'].map(s => at(AREAS.find(x => x.slug === s)).map(n => n.toFixed(2)).join(','));
   const cur = x => x.slug === now ? ' aria-current="page"' : '';
