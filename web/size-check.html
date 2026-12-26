@@ -1,5 +1,22 @@
-<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>Size check</title>
-<!-- Shows built pages side by side at real phone width. Add ?p=index.html,contact.html&w=390&h=844&y=0 -->
-<style>body{margin:0;display:flex;gap:16px;background:#ccc;font:14px system-ui}iframe{border:0;background:#fff;flex:none}</style>
-<body><script>{const q=new URLSearchParams(location.search),w=+q.get('w')||390,h=+q.get('h')||844,ys=(q.get('y')||'0').split(',');
-(q.get('p')||'index.html').split(',').forEach((p,i)=>{const f=document.createElement('iframe');f.width=w;f.height=h;f.src='public/'+p.replace(/[^a-z0-9/.-]/g,'');f.title=p;f.onload=()=>{const d=f.contentDocument;d.documentElement.style.scrollBehavior='auto';f.contentWindow.scrollTo(0,+(ys[i]??ys[0]))};document.body.append(f)})}</script></body></html>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Size check</title>
+<!-- Side by side:  ?p=index.html,contact.html&w=390&h=844&y=0,500&z=0.6
+     Measure all:   ?all=320,390,768,1280  lists sideways scroll, small tap targets and missing pictures -->
+<style>body{margin:0;display:flex;flex-wrap:wrap;gap:16px;background:#ccc;font:14px/1.5 system-ui}iframe{border:0;background:#fff;flex:none}pre{padding:20px;margin:0;white-space:pre-wrap}</style></head>
+<body><script>
+const q = new URLSearchParams(location.search), clean = p => p.replace(/[^a-z0-9/.-]/g, '');
+const load = (p, w, h) => new Promise(done => { const f = document.createElement('iframe'); f.width = w; f.height = h; f.title = p; f.src = 'public/' + clean(p); f.onload = () => done(f); document.body.append(f); });
+if (q.get('all')) (async () => {
+  const pages = (await (await fetch('public/sitemap.xml')).text()).match(/<loc>(.*?)<\/loc>/g).map(l => new URL(l.slice(5, -6)).pathname).map(p => p === '/' ? 'index.html' : p.slice(1) + '.html');
+  const out = [], pre = document.createElement('pre'); let n = 0;
+  await Promise.all(q.get('all').split(',').map(async w => { for (const p of pages) {
+    const f = await load(p, +w, 800), d = f.contentDocument, r = d.documentElement; n++;
+    d.querySelectorAll('img').forEach(i => i.loading = 'eager'); d.querySelectorAll('details').forEach(x => { if (!x.closest('header')) x.open = true; });
+    await Promise.all([...d.images].filter(i => i.getClientRects().length).map(i => i.decode().catch(() => out.push(`${w} ${p}: picture failed ${i.src}`))));
+    if (r.scrollWidth > r.clientWidth) out.push(`${w} ${p}: scrolls sideways by ${r.scrollWidth - r.clientWidth}`);
+    for (const e of d.querySelectorAll('main *, footer *, header *')) { const b = e.getBoundingClientRect(); if (b.width && b.right > r.clientWidth + 1 && !e.closest('.town, .pic, svg')) { out.push(`${w} ${p}: <${e.tagName.toLowerCase()} class="${e.className}"> passes the right edge by ${Math.round(b.right - r.clientWidth)}`); break; } }
+    for (const e of d.querySelectorAll('a,button,summary,input:not([tabindex="-1"]),select')) { const b = e.getBoundingClientRect(); if (b.height && (b.height < 24 || b.width < 24) && !e.closest('p,.skip')) out.push(`${w} ${p}: small target "${e.textContent.trim().slice(0, 30)}" ${Math.round(b.width)}x${Math.round(b.height)}`); }
+    f.remove(); } }));
+  pre.textContent = `DONE: ${n} page and width checks, ${out.length} findings\n` + out.join('\n'); document.body.append(pre);
+})();
+else (q.get('p') || 'index.html').split(',').forEach(async (p, i) => { const ys = (q.get('y') || '0').split(','), f = await load(p, +(q.get('w') || 390), +(q.get('h') || 844)); f.style.zoom = q.get('z') || 1; f.contentDocument.documentElement.style.scrollBehavior = 'auto'; f.contentWindow.scrollTo(0, +(ys[i] ?? ys[0])); });
+</script></body></html>

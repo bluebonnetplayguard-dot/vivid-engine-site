@@ -107,7 +107,7 @@ const bodyD = (c1, c2, c3, c4) => { // the drone, drawn to match the Canva artwo
   return `<path d="M52 50L148 148M148 50L52 148" stroke="${c1}" stroke-width="13" stroke-linecap="round"/><path d="M80 64Q100 54 120 64L126 128Q100 146 74 128Z" fill="${c1}"/><path d="M80 64L92 60 88 134 74 128ZM120 64L108 60 112 134 126 128Z" fill="${c2}"/><circle cx="100" cy="141" r="11" fill="${c2}"/><circle cx="100" cy="142" r="6.5" fill="${c4}"/>${rot(52, 50)}${rot(148, 50)}${rot(52, 148)}${rot(148, 148)}`;
 };
 const D = '#090E2E';
-const drone = `<div class="drone" style="--x:-6%;--y:60%" aria-hidden="true"><svg class="shade" viewBox="0 0 200 200">${bodyD(D, D, D, D)}</svg><svg viewBox="0 0 200 200" style="position:relative">${bodyD('#fff', '#9DBEF2', '#FF4F86', D)}</svg></div>`;
+const drone = `<div class="drone" style="--x:36%;--y:58%" aria-hidden="true"><svg class="shade" viewBox="0 0 200 200">${bodyD(D, D, D, D)}</svg><svg viewBox="0 0 200 200" style="position:relative">${bodyD('#fff', '#9DBEF2', '#FF4F86', D)}</svg></div>`;
 
 // ---------- home ----------
 const EG = [
