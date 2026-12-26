@@ -73,7 +73,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .fly .r{animation:spin .22s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .eg{padding-bottom:clamp(28px,4vw,56px)}
-.eg a{color:#fff;font-weight:750}
+.eg a{color:#fff;font-weight:750;display:inline-block;padding-block:5px}
 .eg [role=tabpanel]{background:var(--ink);border-radius:16px;padding:18px;display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr);gap:20px;align-items:center}
 .eg [hidden]{display:none!important}
 .eg h2{font-size:1.3rem;letter-spacing:-.015em;line-height:1.15}
@@ -196,7 +196,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--gulf);outline-of
 .hp{position:absolute;left:-9999px}
 .said{grid-column:1/-1;font-weight:700}.said:empty{display:none}.said.box{background:var(--sky);padding:18px 20px;border-radius:12px}
 @media(max-width:600px){form{grid-template-columns:minmax(0,1fr)}}
-.ways dt{font-weight:800;margin-top:24px}.ways dd{margin:4px 0 0}
+.ways a{display:inline-block;padding-block:6px}.ways dt{font-weight:800;margin-top:24px}.ways dd{margin:4px 0 0}
 
 footer{background:var(--ink);color:#fff;padding-block:clamp(48px,6vw,80px) 36px}
 footer a{color:#fff;text-decoration:none;display:inline-block;padding:6px 0}footer a:hover{text-decoration:underline}

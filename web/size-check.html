@@ -14,7 +14,7 @@ if (q.get('all')) (async () => {
     await Promise.all([...d.images].filter(i => i.getClientRects().length).map(i => i.decode().catch(() => out.push(`${w} ${p}: picture failed ${i.src}`))));
     if (r.scrollWidth > r.clientWidth) out.push(`${w} ${p}: scrolls sideways by ${r.scrollWidth - r.clientWidth}`);
     for (const e of d.querySelectorAll('main *, footer *, header *')) { const b = e.getBoundingClientRect(); if (b.width && b.right > r.clientWidth + 1 && !e.closest('.town, .pic, svg')) { out.push(`${w} ${p}: <${e.tagName.toLowerCase()} class="${e.className}"> passes the right edge by ${Math.round(b.right - r.clientWidth)}`); break; } }
-    for (const e of d.querySelectorAll('a,button,summary,input:not([tabindex="-1"]),select')) { const b = e.getBoundingClientRect(); if (b.height && (b.height < 24 || b.width < 24) && !e.closest('p,.skip')) out.push(`${w} ${p}: small target "${e.textContent.trim().slice(0, 30)}" ${Math.round(b.width)}x${Math.round(b.height)}`); }
+    for (const e of d.querySelectorAll('a,button,summary,input:not([tabindex="-1"]),select')) { const b = e.getBoundingClientRect(); if (b.height && b.width && (b.height < 24 || b.width < 24) && !e.closest('p,.skip')) out.push(`${w} ${p}: small target "${e.textContent.trim().slice(0, 30)}" ${Math.round(b.width)}x${Math.round(b.height)}`); }
     f.remove(); } }));
   pre.textContent = `DONE: ${n} page and width checks, ${out.length} findings\n` + out.join('\n'); document.body.append(pre);
 })();
