@@ -1,0 +1,76 @@
+// Homepage town: tapping a pin flies the drone there and shows the example for it.
+{
+  const town = document.querySelector('.town');
+  if (town) {
+    const pins = [...town.querySelectorAll('.pin')], drone = town.querySelector('.drone');
+    let timer;
+    const pick = (pin, focus) => {
+      pins.forEach(p => {
+        const on = p === pin, panel = document.getElementById(p.getAttribute('aria-controls'));
+        p.setAttribute('aria-selected', on); p.tabIndex = on ? 0 : -1; panel.hidden = !on;
+        panel.querySelector('.mock').classList.toggle('go', on);
+      });
+      drone.style.setProperty('--x', pin.dataset.dx + '%'); drone.style.setProperty('--y', pin.dataset.dy + '%');
+      drone.classList.add('fly'); clearTimeout(timer); timer = setTimeout(() => drone.classList.remove('fly'), 1500);
+      if (focus) pin.focus({ preventScroll: true });
+    };
+    pins.forEach((p, i) => {
+      p.addEventListener('click', () => pick(p));
+      p.addEventListener('keydown', e => {
+        const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+        if (step) { e.preventDefault(); pick(pins[(i + step + pins.length) % pins.length], true); }
+      });
+    });
+    requestAnimationFrame(() => setTimeout(() => pick(pins[0]), 350)); // the drone flies in from the water once
+  }
+}
+// Phone menu: close it with Escape or by tapping outside.
+{
+  const menu = document.querySelector('.menu');
+  if (menu) {
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); } });
+    document.addEventListener('click', e => { if (menu.open && !menu.contains(e.target)) menu.open = false; });
+  }
+}
+// Quote form. If the request cannot be saved, the person gets their message back as a ready WhatsApp link, so no lead is lost.
+{
+  const form = document.getElementById('quote');
+  if (form) {
+    const said = form.querySelector('.said'), send = form.querySelector('button'), label = send.textContent;
+    const want = location.hash.slice(1), service = form.elements.service;
+    if ([...service.options].some(o => o.value === want)) service.value = want;
+    const mark = (name, msg) => {
+      const f = form.elements[name], e = document.getElementById(name + '-err');
+      f.setAttribute('aria-invalid', msg ? 'true' : 'false'); e.textContent = msg; return !msg;
+    };
+    const say = (text, link) => {
+      said.className = 'said box'; said.textContent = text + ' ';
+      if (link) { const a = document.createElement('a'); a.href = link; a.textContent = 'Send it on WhatsApp instead'; said.append(a); }
+    };
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const d = Object.fromEntries(new FormData(form));
+      const okName = mark('name', d.name.trim() ? '' : 'Enter your name.');
+      const okReach = mark('phone', d.phone.trim() || d.email.trim() ? '' : 'Enter a phone number or an email so we can reach you.');
+      const okMail = mark('email', !d.email.trim() || /^\S+@\S+\.\S+$/.test(d.email.trim()) ? '' : 'Check the email address.');
+      if (!okName || !okReach || !okMail) { form.querySelector('[aria-invalid=true]').focus(); return; }
+      if (document.body.dataset.preview) { say('This is the private preview, so nothing was sent. On the live site this is where the thank-you message shows.'); return; }
+      const text = `Hi Vivid Engine, this is ${d.name}${d.business ? ' from ' + d.business : ''}. I'd like a quote for: ${service.selectedOptions[0].text}. ${d.message}`;
+      const wa = form.dataset.wa + '?text=' + encodeURIComponent(text.trim());
+      send.disabled = true; send.textContent = 'Sending your request';
+      try {
+        const r = await fetch('/api/quote', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(d) });
+        if (!r.ok) throw new Error();
+        form.reset(); say('Thanks. We have your request and will reply within one business day.');
+      } catch { say('Your request did not go through.', wa); }
+      send.disabled = false; send.textContent = label;
+    });
+  }
+}
+// Preview only: switch between the new and the current logo.
+{
+  const buttons = [...document.querySelectorAll('[data-pick-logo]')];
+  const set = v => { document.body.dataset.logo = v; buttons.forEach(b => b.setAttribute('aria-pressed', b.dataset.pickLogo === v)); try { localStorage.setItem('ve-logo', v); } catch {} };
+  buttons.forEach(b => b.addEventListener('click', () => set(b.dataset.pickLogo)));
+  if (buttons.length) { let v = 'new'; try { v = localStorage.getItem('ve-logo') || v; } catch {} set(v); }
+}
