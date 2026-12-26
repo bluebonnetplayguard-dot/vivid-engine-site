@@ -13,3 +13,5 @@ test('never says received when storage is missing or failing', async () => { ass
 test('refuses other sites', async () => assert.equal((await post(good, { LEADS: kv() }, { origin: 'https://evil.test' })).status, 403));
 test('works without JavaScript', async () => { const LEADS = kv(); const r = await worker.fetch(new Request('https://x.test/api/quote', { method: 'POST', body: new URLSearchParams(good) }), { ASSETS: assets, LEADS }, ctx); assert.equal(r.status, 303); assert.equal(new URL(r.headers.get('location')).pathname, '/thanks'); });
 test('only POST, and unknown api paths are 404', async () => { assert.equal((await worker.fetch(new Request('https://x.test/api/quote'), { ASSETS: assets }, ctx)).status, 405); assert.equal((await worker.fetch(new Request('https://x.test/api/x'), { ASSETS: assets }, ctx)).status, 404); });
+
+test('keeps the town and which ad sent them', async () => { const LEADS = kv(); await post({ ...good, city: 'Sulphur', source: '/consultation source=google campaign=setx-swla gclid=abc' }, { LEADS }); const l = JSON.parse([...LEADS.m.values()][0]); assert.equal(l.city, 'Sulphur'); assert.match(l.source, /campaign=setx-swla/); });

@@ -1,6 +1,10 @@
 /quote /contact 301
-/consultation /contact 301
-/start /contact 301
+/start /consultation 301
+/demo /demo-preview 301
+/domain-leasing /custom-domains 301
+/domains /custom-domains 301
+/setx /areas/southeast-texas 301
+/swla /areas/southwest-louisiana 301
 /support /contact 301
 /help /faq 301
 /process / 301
@@ -16,7 +20,9 @@
 /locations/beaumont-web-design /areas/beaumont 301
 /locations/lake-charles-app-development /areas/lake-charles 301
 /services/website-maintenance /maintenance 301
-/services/domain-leasing /domain-leasing 301
+/services/domain-leasing /custom-domains 301
+/services/google-ads /services/ad-management 301
+/services/website-care /maintenance 301
 /services/ai-business-help /services 301
 /pricing/* /pricing 301
 /video /services/video-production 301

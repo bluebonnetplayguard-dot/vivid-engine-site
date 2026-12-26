@@ -32,6 +32,12 @@
     document.addEventListener('click', e => { if (menu.open && !menu.contains(e.target)) menu.open = false; });
   }
 }
+// Which ad or link brought this visit? Kept in this tab only (no cookie) and sent along with a request, so the owner knows what works.
+{
+  const q = new URLSearchParams(location.search), keep = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'gbraid', 'wbraid', 'fbclid'];
+  const tag = keep.filter(k => q.get(k)).map(k => k.replace('utm_', '') + '=' + q.get(k).slice(0, 90)).join(' ');
+  try { if (tag) sessionStorage.setItem('ve-source', `${location.pathname} ${tag}`.slice(0, 300)); } catch {}
+}
 // Quote form. If the request cannot be saved, the person gets their message back as a ready text message, so no lead is lost.
 {
   const form = document.getElementById('quote');
@@ -50,6 +56,7 @@
     form.addEventListener('submit', async e => {
       e.preventDefault();
       const d = Object.fromEntries(new FormData(form));
+      try { d.source = sessionStorage.getItem('ve-source') || ''; } catch {}
       const okName = mark('name', d.name.trim() ? '' : 'Enter your name.');
       const okReach = mark('phone', d.phone.trim() || d.email.trim() ? '' : 'Enter a phone number or an email so we can reach you.');
       const okMail = mark('email', !d.email.trim() || /^\S+@\S+\.\S+$/.test(d.email.trim()) ? '' : 'Check the email address.');

@@ -2,7 +2,7 @@
 // Bindings: ASSETS (the site), LEADS (KV, where every request is saved).
 // Optional: SENDGRID_API_KEY (secret), LEAD_FROM, LEAD_TO to also email each request.
 const clean = (v, max) => String(v ?? '').replace(/[\u0000-\u0008\u000b-\u001f]/g, ' ').trim().slice(0, max);
-const FIELDS = { name: 100, business: 120, phone: 40, email: 160, service: 60, reach: 20, message: 2000 };
+const FIELDS = { name: 100, business: 120, phone: 40, email: 160, service: 60, city: 80, reach: 20, message: 2000, source: 300 };
 
 export function readLead(input) {
   const lead = {}; for (const [k, max] of Object.entries(FIELDS)) lead[k] = clean(input[k], max);

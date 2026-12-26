@@ -6,7 +6,7 @@
 html{scroll-padding-top:88px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--white);color:var(--ink);font:500 17px/1.6 var(--font);overflow-x:clip}
 img{display:block;max-width:100%;height:auto}
-h1,h2,h3{margin:0;font-weight:850;line-height:1.04;letter-spacing:-.028em;text-wrap:balance}
+h1,h2,h3{margin:0;font-weight:850;line-height:1.04;letter-spacing:-.028em;text-wrap:balance;overflow-wrap:break-word}
 h1{font-size:clamp(2.7rem,6vw,4.9rem);line-height:.98}
 h2{font-size:clamp(2rem,4vw,3.3rem)}
 h3{font-size:1.32rem;letter-spacing:-.015em;line-height:1.2}
@@ -44,7 +44,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .nav a:hover,.nav a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text-decoration-color:var(--pink);text-underline-offset:7px}
 .top .btn{min-height:46px;padding:8px 18px;font-size:.98rem;white-space:nowrap}
 .menu{display:none}
-@media(max-width:940px){
+@media(max-width:1060px){
   .nav{display:none}.menu{display:block}
   .menu summary{list-style:none;cursor:pointer;font-weight:800;min-height:46px;padding:0 14px;display:flex;align-items:center;border:2px solid var(--ink);border-radius:10px}
   .menu summary::-webkit-details-marker{display:none}
@@ -52,6 +52,7 @@ ul,ol{margin:0;padding:0;list-style:none}
   .menu nav a{color:var(--ink);font-weight:750;font-size:1.16rem;text-decoration:none;padding:13px 0;border-bottom:1px solid var(--line)}
   .menu nav a:last-child{border:0}
 }
+@media(max-width:380px){h1{font-size:2.3rem}}
 @media(max-width:560px){.top .wrap{gap:10px}.top .btn{display:none}.brand{font-size:1.18rem}}
 
 /* hero: the town from above */
@@ -182,6 +183,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .crumb{font-size:.96rem;font-weight:700;margin-bottom:22px;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px}
 .crumb a{padding-block:4px}.crumb span{opacity:.85}
 .prose h2{font-size:1.6rem;margin:44px 0 12px}.prose p+p,.prose ul{margin-top:14px}.prose{max-width:760px}
+.src{font-size:.92rem;max-width:none;color:var(--soft)}
 .price{font-size:clamp(1.4rem,2.4vw,2rem);font-weight:850;letter-spacing:-.025em;line-height:1.2;max-width:26em}
 table{border-collapse:collapse;width:100%;margin-top:18px}
 th,td{text-align:left;padding:15px 18px 15px 0;border-top:1px solid var(--line);vertical-align:top}

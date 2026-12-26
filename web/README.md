@@ -6,6 +6,7 @@ A plain static site plus one small Worker for the quote form. It needs no packag
 | --- | --- |
 | Services, areas, prices, business name, phone | `site/src/config/` (one source, shared with the old app) |
 | Extra wording, about, privacy, terms | `web/src/content.mjs` |
+| Local search pages: towns, regions, guides, with sources | `web/src/local.mjs` |
 | Pages and layout | `web/build.mjs` |
 | Look | `web/src/style.css` |
 | Pictures, icons, font | `web/assets/` |
@@ -36,6 +37,12 @@ Still for the owner: read the privacy and terms pages, which are cut down from d
 
 ## What the old app did that this site does not
 Client sign-in and portal, AI search, video studio, online checkout, and any leads or accounts saved in the old database. Those need the old backend and its data.
+
+## Local search pages (SETX and SWLA)
+- Each town page carries facts that are only true of that town, with sources. Do not copy one page and swap the name: Google treats that as spam. Check the dated figures every few months and update `LASTMOD` in `web/build.mjs`.
+- The base is Tomball, Texas. The pages say there is no office in Beaumont or Lake Charles. Keep that true.
+- `/consultation` is the landing page for ads. A visit from an ad link keeps its tags (utm, gclid and so on) in that tab only, no cookie, and the quote request saves them as `source`.
+- `google621812b5c4c51961.html` and the tag on the home page prove the site to Google Search Console. Do not remove them.
 
 ## Rolling back
 - Bad content: Cloudflare dashboard, Workers, `vivid-engine-site`, Deployments, pick the previous version, Rollback.

@@ -2,7 +2,7 @@
 // node web/check.mjs [public|preview]
 import { readdir, readFile, access } from 'node:fs/promises'; import { join, dirname, resolve } from 'node:path'; import { fileURLToPath } from 'node:url';
 const mode = process.argv[2] || 'public', root = join(dirname(fileURLToPath(import.meta.url)), mode), bad = [], seen = { title: new Map(), desc: new Map() };
-const files = (await readdir(root, { recursive: true })).filter(f => f.endsWith('.html')); let links = 0;
+const files = (await readdir(root, { recursive: true })).filter(f => f.endsWith('.html') && !/^google[0-9a-f]+\.html$/.test(f)); let links = 0;
 const ids = {}; for (const f of files) ids[resolve(root, f)] = [...(await readFile(join(root, f), 'utf8')).matchAll(/ id="([^"]+)"/g)].map(m => m[1]);
 for (const f of files) {
   const h = await readFile(join(root, f), 'utf8'), me = resolve(root, f);

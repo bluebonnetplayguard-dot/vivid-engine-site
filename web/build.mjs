@@ -4,12 +4,13 @@
 import { mkdir, writeFile, cp, rm, readFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { BUSINESS, AREAS, PLANS, ADD_ONS, SERVICES, FAQS, ABOUT, LEGAL, EMAIL, PHONE, PHONE_E164, usd, svc } from './src/content.mjs';
+import { BUSINESS, AREAS, LOCAL, REGIONS, GUIDES, DOMAIN_FAQ, PLANS, PUBLIC_ADD_ONS as ADD_ONS, SERVICES, FAQS, ABOUT, LEGAL, EMAIL, PHONE, PHONE_E164, usd, svc } from './src/content.mjs';
 
 const PREVIEW = process.argv[2] === 'preview';
 const here = dirname(fileURLToPath(import.meta.url)), out = join(here, PREVIEW ? 'preview' : 'public');
 const ORIGIN = BUSINESS.domain, SMS = 'sms:' + PHONE_E164, TEL = 'tel:' + PHONE_E164;
-const UPDATED = 'December 26, 2026';
+const UPDATED = 'December 26, 2026', LASTMOD = '2026-12-26';
+const GOOGLE_VERIFY = 'oGxBUB5jaD7PPQU8dZCvdb4MuF65vvFE7iKbIjoa9o4'; // keeps the owner's Google Search Console access
 const e = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 let depth = 0; // folders above the page being written, for relative links in the preview
@@ -28,25 +29,26 @@ const V = 'M0 0H105L225 210 345 0H450L225 393Z', E = 'M429 83H595L554 155H491L46
 const mark = (v, x) => `<svg viewBox="0 0 595 393" aria-hidden="true"><path fill="${v}" d="${V}"/><path fill="${x}" d="${E}"/></svg>`;
 const NAV = [['/services', 'Services'], ['/pricing', 'Pricing'], ['/areas', 'Areas'], ['/about', 'About'], ['/contact', 'Contact']];
 const quote = (slug = '', cls = 'btn') => a('/contact' + (slug ? '#' + slug : ''), 'Get a free quote', cls);
+const meet = (cls = 'btn') => a('/consultation', 'Book a free consultation', cls);
 
 const pages = [];
-function page({ path, title, desc, body, ld = [], index = true, crumbs = [] }) {
+function page({ path, title, desc, body, ld = [], index = true, crumbs = [], crumbName = title }) {
   depth = path.split('/').length - 2; here404 = path === '/404';
   const html = typeof body === 'function' ? body() : body;
   const nav = NAV.map(([p, t]) => `<a href="${href(p)}"${path === p || path.startsWith(p + '/') ? ' aria-current="page"' : ''}>${t}</a>`).join('');
   const full = title.includes('Vivid Engine') ? title : `${title} | Vivid Engine`;
-  const lds = [...ld]; if (crumbs.length) lds.push({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['/', 'Home'], ...crumbs, [path, title]].map(([p, n], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: ORIGIN + p })) });
-  pages.push({ path, index, html: `<!DOCTYPE html>
+  const lds = [...ld]; if (crumbs.length) lds.push({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['/', 'Home'], ...crumbs, [path, crumbName]].map(([p, n], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: ORIGIN + p })) });
+  pages.push({ path, index, title: full, desc, html: `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <title>${e(PREVIEW && path === '/' ? 'Vivid Engine website preview' : full)}</title>
 ${PREVIEW ? `<meta name="claude:search" content="Private preview of the redesigned Vivid Engine website, with an aerial illustration of a Gulf Coast town. Also known as: agency website redesign. Page: ${e(title)}.">\n` : ''}<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="${e(desc)}">
-${PREVIEW || !index ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${ORIGIN}${path === '/' ? '/' : path}">`}
+${path === '/' && !PREVIEW ? `<meta name="google-site-verification" content="${GOOGLE_VERIFY}">\n` : ''}${PREVIEW || !index ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${ORIGIN}${path === '/' ? '/' : path}">`}
 <meta property="og:type" content="website"><meta property="og:site_name" content="Vivid Engine Solutions">
 <meta property="og:title" content="${e(full)}"><meta property="og:description" content="${e(desc)}">
-<meta property="og:url" content="${ORIGIN}${path}"><meta property="og:image" content="${ORIGIN}/social.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Vivid Engine. Websites, drone video and custom ads for local businesses.">
+<meta property="og:url" content="${ORIGIN}${path}"><meta property="og:image" content="${ORIGIN}/social.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Vivid Engine. Websites, apps, ads and drone video for local businesses.">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0025D5">
 <link rel="icon" href="${file('favicon.svg')}" type="image/svg+xml"><link rel="apple-touch-icon" href="${file('apple-touch-icon.png')}">
 <link rel="preload" href="${file('red-hat-display.woff2')}" as="font" type="font/woff2" crossorigin>
@@ -55,12 +57,12 @@ ${lds.map(x => `<script type="application/ld+json">${JSON.stringify(x).replace(/
 </head>
 <body${PREVIEW ? ' data-preview="1"' : ''}>
 <a class="skip" href="#main">Skip to content</a>
-${PREVIEW ? `<div class="strip"><span>Private preview. Pictures are illustrations made in Canva, not client work.</span><fieldset><legend>Logo</legend><button type="button" data-pick-logo="new" aria-pressed="true">New</button><button type="button" data-pick-logo="current" aria-pressed="false">Current</button></fieldset></div>` : ''}
+${PREVIEW ? `<div class="strip"><span>Private preview of the local search pages. Nothing here is live yet.</span><fieldset><legend>Logo</legend><button type="button" data-pick-logo="new" aria-pressed="true">New</button><button type="button" data-pick-logo="current" aria-pressed="false">Current</button></fieldset></div>` : ''}
 <header class="top"><div class="wrap">
 <a class="brand" href="${href('/')}">${mark('#090E2E', '#0025D5')}${PREVIEW ? `<img src="${file('logo-current.webp')}" alt="" width="52" height="52">` : ''}Vivid Engine</a>
 <nav class="nav" aria-label="Main">${nav}</nav>
-${quote()}
-<details class="menu"><summary>Menu</summary><nav aria-label="Main, phone">${nav}<a href="${href('/contact')}">Get a free quote</a></nav></details>
+${meet()}
+<details class="menu"><summary>Menu</summary><nav aria-label="Main, phone">${nav}<a href="${href('/demo-preview')}">Demo previews</a><a href="${href('/consultation')}">Book a free consultation</a></nav></details>
 </div></header>
 <main id="main">
 ${html}
@@ -68,8 +70,8 @@ ${html}
 <footer><div class="wrap"><div class="cols">
 <div>${mark('#fff', '#FF4F86')}<p>${e(BUSINESS.regionLine)}.<br>${e(BUSINESS.brandLine)}</p></div>
 <div><h2>Services</h2><ul>${SERVICES.map(s => `<li>${a(s.path, e(s.name))}</li>`).join('')}</ul></div>
-<div><h2>Areas</h2><ul>${AREAS.map(x => `<li>${a('/areas/' + x.slug, `${x.city}, ${x.state}`)}</li>`).join('')}</ul></div>
-<div><h2>Contact</h2><ul><li><a href="${SMS}">Text ${PHONE}</a></li><li><a href="${TEL}">Call us</a></li><li><a href="mailto:${EMAIL}">Email us</a></li><li>${a('/contact', 'Get a free quote')}</li><li>${a('/pricing', 'Pricing')}</li><li>${a('/faq', 'Questions')}</li><li>${a('/about', 'About')}</li></ul></div>
+<div><h2>Areas</h2><ul>${REGIONS.map(x => `<li>${a('/areas/' + x.slug, x.name)}</li>`).join('')}${AREAS.map(x => `<li>${a('/areas/' + x.slug, `${x.city}, ${x.state}`)}</li>`).join('')}</ul></div>
+<div><h2>Contact</h2><ul><li><a href="${SMS}">Text ${PHONE}</a></li><li><a href="${TEL}">Call us</a></li><li><a href="mailto:${EMAIL}">Email us</a></li><li>${a('/consultation', 'Book a free consultation')}</li><li>${a('/demo-preview', 'Demo previews')}</li><li>${a('/contact', 'Get a free quote')}</li><li>${a('/pricing', 'Pricing')}</li>${GUIDES.map(g => `<li>${a('/guides/' + g.slug, g.name)}</li>`).join('')}<li>${a('/faq', 'Questions')}</li><li>${a('/about', 'About')}</li></ul></div>
 </div><div class="fine"><p>${e(BUSINESS.legalLine)} ${a('/privacy', 'Privacy')} and ${a('/terms', 'terms')}.</p><p>The pictures on this site are illustrations, not photos of client projects.</p></div></div></footer>
 <script src="${file('site.js')}"></script>${PREVIEW && path === '/contact' ? '\n' + HOT : ''}
 </body>
@@ -82,7 +84,7 @@ const HOT = PREVIEW ? await readFile(join(here, 'src/preview-keep-form.html'), '
 const crumb = (trail, here) => `<nav class="crumb" aria-label="Breadcrumb">${[['/', 'Home'], ...trail].map(([p, t]) => a(p, t) + '<span aria-hidden="true">/</span>').join('')}<span aria-current="page">${e(here)}</span></nav>`;
 const head = (trail, h1, lead, extra = '') => `<section class="blue"><div class="wrap head">${crumb(trail, h1)}<h1>${e(h1)}</h1><p class="lead">${e(lead)}</p>${extra}</div></section>`;
 const close = (h = 'Tell us what you want people to see.', p = 'The first conversation is free, in person or by phone. You get a written quote before any work starts.', slug = '') =>
-  `<section class="close"><div class="wrap"><h2>${e(h)}</h2><div><p>${e(p)}</p><div class="row">${quote(slug, 'btn ink')}<a class="btn line" href="${SMS}">Text us</a></div></div></div></section>`;
+  `<section class="close"><div class="wrap"><h2>${e(h)}</h2><div><p>${e(p)}</p><div class="row">${slug ? quote(slug, 'btn ink') : meet('btn ink')}<a class="btn line" href="${SMS}">Text us</a></div></div></div></section>`;
 const faq = list => `<div class="faq">${list.map(f => `<details><summary>${e(f.q)}</summary><p>${e(f.a)}</p></details>`).join('')}</div>`;
 const faqLd = list => ({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: list.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
 const ticks = list => `<ul class="ticks">${list.map(t => `<li>${e(t)}</li>`).join('')}</ul>`;
@@ -96,10 +98,11 @@ const plan = p => `<div><h3>${e(p.name)}</h3><p class="fig">${p.startingFrom ? '
 const LNG = [-96.35, -91.7], LAT = [30.42, 29.38];
 const at = c => [(c.lng - LNG[0]) / (LNG[1] - LNG[0]) * 100, (LAT[0] - c.lat) / (LAT[0] - LAT[1]) * 100];
 const side = { katy: 'l', 'sugar-land': 'l', winnie: 'd', houston: 'u', beaumont: 'u', 'lake-charles': 'u', lafayette: 'u' };
+const onMap = AREAS.filter(x => !x.offMap);
 const map = now => {
   const road = ['katy', 'houston', 'winnie', 'beaumont', 'lake-charles', 'lafayette'].map(s => at(AREAS.find(x => x.slug === s)).map(n => n.toFixed(2)).join(','));
   const cur = x => x.slug === now ? ' aria-current="page"' : '';
-  return `<nav aria-label="Cities we serve"><div class="map"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="${road.join(' ')}" fill="none" stroke="#0025D5" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>${AREAS.map(x => { const [l, t] = at(x); return `<a class="${side[x.slug] || ''}" style="left:${l.toFixed(2)}%;top:${t.toFixed(2)}%" href="${href('/areas/' + x.slug)}"${cur(x)}>${x.city}</a>`; }).join('')}</div><ul class="towns">${[...AREAS].sort((p, q) => p.lng - q.lng).map(x => `<li><a href="${href('/areas/' + x.slug)}"${cur(x)}>${x.city}, ${x.state}</a></li>`).join('')}</ul></nav>`;
+  return `<nav aria-label="Cities we serve"><div class="map"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="${road.join(' ')}" fill="none" stroke="#0025D5" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>${onMap.map(x => { const [l, t] = at(x); return `<a class="${side[x.slug] || ''}" style="left:${l.toFixed(2)}%;top:${t.toFixed(2)}%" href="${href('/areas/' + x.slug)}"${cur(x)}>${x.city}</a>`; }).join('')}</div><ul class="towns">${[...AREAS].sort((p, q) => p.lng - q.lng).map(x => `<li><a href="${href('/areas/' + x.slug)}"${cur(x)}>${x.city}, ${x.state}</a></li>`).join('')}</ul></nav>`;
 };
 
 const bodyD = (c1, c2, c3, c4) => { // the drone, drawn to match the Canva artwork
@@ -123,30 +126,40 @@ const main3 = [
   { s: svc('drone-video'), f: 'drone.webp', c: 'b-water', flip: 1, alt: 'Illustration: a white drone flying over blue water beside a beach, seen from above', h: 'Drone video that shows the whole place', p: 'Homes and land, job sites, storefronts and events, from above and from the ground, edited and sized for wherever you will use it.', list: ['We check the address and airspace before we quote', 'Bad weather moves the date', 'Clips and photos for your site, Google and ads'], more: 'Every shoot is quoted for the job.' },
   { s: svc('custom-ads'), f: 'ads.webp', c: 'b-ink', alt: 'Illustration: a billboard beside a coastal road and a pink-roofed building, seen from above', h: 'Ads that look and sound like you', p: 'We learn what you sell and who buys it, then design ads in every size each platform needs. Nothing runs until you approve it.', list: ['Facebook, Instagram, TikTok and Google', 'Flyers, banners, yard signs and vehicles', 'You set the ad budget'], more: 'Quoted after a free consultation.' },
 ];
+const LOCAL3 = () => [
+  { title: 'We meet you in person', text: 'At your shop, office or job site. You talk to the people who do the work, and the first consultation is free.' },
+  { title: 'See a demo preview', text: 'We can build a working preview on a private link, so you see it on your own phone before you approve the full build.' },
+  { title: 'Your own custom domain', text: 'A web address and email that match your business name, set up for you, so you look established from day one.' },
+  { title: 'Care that fits', text: 'From light monthly upkeep to full monitoring with edits and a report. You choose, and you can change it.' },
+];
 const business = {
   '@context': 'https://schema.org', '@type': 'ProfessionalService', '@id': ORIGIN + '/#business', name: BUSINESS.brandName, legalName: BUSINESS.legalName, url: ORIGIN + '/',
   image: ORIGIN + '/social.jpg', logo: ORIGIN + '/icon-512.png', email: EMAIL, telephone: PHONE_E164,
   address: { '@type': 'PostalAddress', addressLocality: 'Tomball', addressRegion: 'TX', addressCountry: 'US' },
-  areaServed: AREAS.map(x => ({ '@type': 'City', name: `${x.city}, ${x.state === 'TX' ? 'Texas' : 'Louisiana'}` })),
+  description: 'Locally owned web, app and advertising team based in Tomball, Texas. Custom websites, apps, local SEO, AI search visibility, ad management and website care for businesses in Southeast Texas and Southwest Louisiana, planned in person.',
+  areaServed: [...REGIONS.flatMap(g => g.counties).map(name => ({ '@type': 'AdministrativeArea', name })), ...AREAS.map(x => ({ '@type': 'City', name: `${x.city}, ${x.state === 'TX' ? 'Texas' : 'Louisiana'}` }))],
+  contactPoint: { '@type': 'ContactPoint', contactType: 'sales', telephone: PHONE_E164, email: EMAIL, availableLanguage: 'English' },
+  knowsAbout: ['Website design', 'Custom app development', 'Local SEO', 'Generative engine optimization', 'Google Ads management', 'Website maintenance', 'Drone video'],
   makesOffer: SERVICES.map(s => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.name, url: ORIGIN + s.path } })),
 };
-page({ path: '/', title: 'Vivid Engine: Websites, Drone Video & Custom Ads, Houston to Lake Charles', desc: 'Custom websites, drone video and ads for local businesses in Greater Houston, SE Texas and SW Louisiana. Websites from $999. Free consultation.', ld: [business], body: () => `
+page({ path: '/', title: 'Website Design & Apps in SE Texas & SW Louisiana | Vivid Engine', desc: 'Custom websites, apps, SEO and ads for local businesses in Southeast Texas and Southwest Louisiana. In-person consultations. Sites from $999.', ld: [business], body: () => `
 <section class="hero"><div class="wrap">
-<div class="say"><h1>Get your business seen from every angle.</h1><p class="lead">Websites, drone video and custom ads, made by one local team from Houston to Lake Charles and Lafayette.</p><div class="row">${quote()}${a('/services', 'See what we do', 'btn line')}</div></div>
+<div class="say"><h1>Give your business a professional look, with a custom domain.</h1><p class="lead">Websites, apps and ads for Southeast Texas and Southwest Louisiana, planned with you in person. We are a local team, not a giant corporation.</p><div class="row">${meet()}${a('/demo-preview', 'Ask for a demo preview', 'btn line')}</div></div>
 <div class="town">${img('town.webp', 'Illustration of a Gulf Coast town from above: a café, a small marina, a road and pink spoonbills flying over blue water', 1200, 1200, false)}${drone}
 <div role="tablist" aria-label="Pick a place in town">${EG.map((g, i) => `<button class="pin" type="button" role="tab" id="t-${g.id}" aria-controls="p-${g.id}" aria-selected="${!i}" tabindex="${i ? -1 : 0}" data-dx="${g.dx}" data-dy="${g.dy}" style="left:${g.x}%;top:${g.y}%">${g.pin}</button>`).join('')}</div></div>
 <div class="eg">${EG.map((g, i) => `<div role="tabpanel" id="p-${g.id}" aria-labelledby="t-${g.id}"${i ? ' hidden' : ''}>${g.mock}<div><h2>${g.h}</h2><p>${g.p}</p>${a(svc(g.slug).path, g.link)}<p class="note">Made-up business, to show the idea.</p></div></div>`).join('')}</div>
 </div></section>
+<section class="skyb sec"><div class="wrap"><h2>Local people. Not a giant corporation.</h2>${pts(LOCAL3())}<div class="row" style="margin-top:36px">${a('/areas/southeast-texas', 'Southeast Texas', 'btn ink')}${a('/areas/southwest-louisiana', 'Southwest Louisiana', 'btn ink')}</div></div></section>
 ${main3.map(m => `<section class="band ${m.c}${m.flip ? ' flip' : ''}"><div class="pic ${m.c}">${img(m.f, m.alt, 1200, 900)}</div><div class="txt"><h2>${m.h}</h2><p class="lead">${m.p}</p>${ticks(m.list)}<div class="row">${a(m.s.path, 'More about ' + { 'website-design': 'websites', 'drone-video': 'drone video', 'custom-ads': 'custom ads' }[m.s.slug], m.c === 'b-sky' ? 'btn ink' : 'btn')}</div><p>${m.more}</p></div></section>`).join('\n')}
-<section class="sec"><div class="wrap split"><div><h2>And the parts behind them</h2></div>${listLinks(SERVICES.slice(3))}</div></section>
+<section class="sec"><div class="wrap split"><div><h2>And the parts behind them</h2></div>${listLinks(SERVICES.filter(s => !['website-design', 'drone-video', 'custom-ads'].includes(s.slug)))}</div></section>
 <section class="skyb sec"><div class="wrap"><h2>What a website costs</h2><p class="lead" style="margin-top:18px">Builds are one-time. Every project gets a written quote before work starts.</p><div class="prices">${PLANS.slice(0, 3).map(plan).join('')}</div><p style="margin-top:36px">Want us to look after it? Monthly care is ${usd(PLANS[3].price)} or ${usd(PLANS[4].price)}. ${a('/pricing', 'See all prices and add-ons')}</p></div></section>
 <section class="sec"><div class="wrap"><h2>How a project goes</h2>${steps([{ title: 'We meet', text: 'At your business or by phone. We look at what you have now and what you want.' }, { title: 'You get a written quote', text: 'The pages, shots or ads we will make, and the price. No work starts before you approve it.' }, { title: 'We make it', text: 'You see it as we go, on your own phone, and tell us what to change.' }, { title: 'It goes live', text: 'We launch the site, hand over the clips or place the ads. We can look after it after that.' }])}</div></section>
 <section class="skyb sec"><div class="wrap"><h2>Based in Tomball, working along I-10</h2><p class="lead" style="margin-top:18px">Pick your city to see how we work there.</p>${map()}</div></section>
-<section class="sec"><div class="wrap split"><div><h2>Questions people ask first</h2><p style="margin-top:18px">${a('/faq', 'All questions')}</p></div>${faq([FAQS[1], FAQS[3], FAQS[5], FAQS[7]])}</div></section>
+<section class="sec"><div class="wrap split"><div><h2>Questions people ask first</h2><p style="margin-top:18px">${a('/faq', 'All questions')}</p></div>${faq([FAQS[10], FAQS[11], FAQS[1], FAQS[3], FAQS[9]])}</div></section>
 ${close()}` });
 
 // ---------- services ----------
-page({ path: '/services', title: 'Services: Websites, Drone Video, Ads and More', desc: 'Everything Vivid Engine does for local businesses: websites, drone video, custom ads, video production, local SEO, apps, POS and website care.', crumbs: [], body: () => `
+page({ path: '/services', title: 'Services: Websites, Apps, SEO, Ads and Care', desc: 'Everything Vivid Engine does for local businesses: websites, apps, local SEO, AI search visibility, ad campaigns, video and website care.', crumbs: [], body: () => `
 ${head([], 'Services', 'One local team for how your business looks online, on video and in ads.')}
 <section class="sec"><div class="wrap">${listLinks(SERVICES)}</div></section>${close()}` });
 const art = { 'website-design': main3[0], 'drone-video': main3[1], 'custom-ads': main3[2] };
@@ -172,46 +185,97 @@ ${head([], 'Pricing', 'Builds are one-time. Monthly care starts after launch and
 ${close()}` });
 
 // ---------- areas ----------
-page({ path: '/areas', title: 'Areas We Serve: Houston to Lafayette', desc: 'Vivid Engine works with businesses from Waller and Katy through Houston, Beaumont and Lake Charles to Lafayette. Based in Tomball, Texas.', body: () => `
-${head([], 'Where we work', 'Based in Tomball, Texas. We work in person from Greater Houston through Southeast Texas to Southwest Louisiana.')}
+const facts = list => list?.length ? `<section class="sec" style="padding-top:0"><div class="wrap"><p class="src">Sources: ${list.map(([n, u]) => `<a href="${u}" rel="noopener">${e(n)}</a>`).join('; ')}.</p></div></section>` : '';
+const areaLinks = list => listLinks(list.map(x => ({ path: '/areas/' + x.slug, name: `${x.city}, ${x.state}`, short: x.h2 + '.' })));
+const tx = x => ({ 'TX': 'Texas', 'LA': 'Louisiana' })[x];
+const localLd = (name, path, served) => ({ '@context': 'https://schema.org', '@type': 'Service', name, serviceType: 'Website design', url: ORIGIN + path, areaServed: served, provider: { '@id': ORIGIN + '/#business', '@type': 'ProfessionalService', name: BUSINESS.brandName, url: ORIGIN + '/', telephone: PHONE_E164 } });
+const region = slug => REGIONS.find(g => g.slug === slug);
+page({ path: '/areas', title: 'Areas We Serve in Texas and Louisiana', desc: 'We meet businesses in person across Southeast Texas, Southwest Louisiana and Greater Houston. Based in Tomball, Texas.', body: () => `
+${head([], 'Where we work', 'Based in Tomball, Texas. We drive to you, from Greater Houston through Southeast Texas to Southwest Louisiana.', `<div class="row">${meet()}</div>`)}
 <section class="skyb sec"><div class="wrap">${map()}</div></section>
-<section class="sec"><div class="wrap">${listLinks(AREAS.map(x => ({ path: '/areas/' + x.slug, name: `${x.city}, ${x.state}`, short: x.h2 + '.' })))}</div></section>${close()}` });
-for (const x of AREAS) page({ path: '/areas/' + x.slug, title: x.title, desc: x.description, crumbs: [['/areas', 'Areas']],
-  ld: [{ '@context': 'https://schema.org', '@type': 'Service', name: `Websites, drone video and ads in ${x.city}, ${x.state}`, url: `${ORIGIN}/areas/${x.slug}`, areaServed: { '@type': 'City', name: `${x.city}, ${x.state}` }, provider: { '@id': ORIGIN + '/#business', '@type': 'ProfessionalService', name: BUSINESS.brandName } }],
+${REGIONS.map((g, i) => `<section class="sec"${i ? ' style="padding-top:0"' : ''}><div class="wrap split"><div><h2>${g.name}</h2><p style="margin-top:18px">${a('/areas/' + g.slug, 'More about ' + g.name)}</p></div>${areaLinks(AREAS.filter(x => x.region === g.name))}</div></section>`).join('\n')}
+<section class="sec" style="padding-top:0"><div class="wrap split"><h2>Greater Houston</h2>${areaLinks(AREAS.filter(x => x.region === 'Greater Houston'))}</div></section>${close()}` });
+for (const g of REGIONS) page({ path: '/areas/' + g.slug, title: g.title, crumbName: g.name, desc: g.description, crumbs: [['/areas', 'Areas']],
+  ld: [localLd(`Website design in ${g.name}`, '/areas/' + g.slug, g.counties.map(name => ({ '@type': 'AdministrativeArea', name }))), faqLd([g.answer, ...g.faqs])],
   body: () => `
-${head([['/areas', 'Areas']], `${x.city}, ${x.state}`, 'Websites, drone video and custom ads for local businesses.', `<div class="row">${quote()}</div>`)}
+${head([['/areas', 'Areas']], g.h1, g.lead, `<div class="row">${meet()}${a('/demo-preview', 'Ask for a demo preview', 'btn line')}</div>`)}
+<section class="sec"><div class="wrap split"><h2>${e(g.answer.q)}</h2><p class="lead">${e(g.answer.a)}</p></div></section>
+<section class="sec" style="padding-top:0"><div class="wrap split"><h2>Towns with their own page</h2>${areaLinks(g.towns.map(t => AREAS.find(x => x.slug === t)))}</div></section>
+<section class="skyb sec"><div class="wrap"><h2>Good to know around here</h2>${pts(g.parts.map(([title, text]) => ({ title, text })))}</div></section>
+<section class="sec"><div class="wrap split"><h2>What we can do for you</h2>${listLinks(['website-design', 'custom-app-development', 'local-seo', 'ai-search-visibility', 'ad-management', 'website-maintenance', 'custom-domains'].map(svc))}</div></section>
+<section class="sec" style="padding-top:0"><div class="wrap split"><h2>Questions we hear</h2>${faq(g.faqs)}</div></section>
+<section class="sec" style="padding-top:0"><div class="wrap split"><h2>Before you spend a dollar</h2>${listLinks(GUIDES.map(x => ({ path: '/guides/' + x.slug, name: x.name, short: x.short })))}</div></section>
+${facts(g.sources)}${close(`Let’s sit down and talk about your business.`)}` });
+for (const x of AREAS) { const L = LOCAL[x.slug], g = REGIONS.find(r => r.name === x.region); page({ path: '/areas/' + x.slug, title: x.title, crumbName: `${x.city}, ${x.state}`, desc: x.description, crumbs: [['/areas', 'Areas'], ...(g ? [['/areas/' + g.slug, g.name]] : [])],
+  ld: [localLd(`Website design in ${x.city}, ${x.state}`, '/areas/' + x.slug, { '@type': 'City', name: `${x.city}, ${tx(x.state)}` }), ...(L ? [faqLd(L.faqs)] : [])],
+  body: () => `
+${head([['/areas', 'Areas'], ...(g ? [['/areas/' + g.slug, g.name]] : [])], L ? x.h1 : `${x.city}, ${x.state}`, L ? x.lead : 'Websites, apps, drone video and ads for local businesses.', `<div class="row">${meet()}${L ? a('/demo-preview', 'Ask for a demo preview', 'btn line') : ''}</div>`)}
 <section class="sec"><div class="wrap split"><h2>${e(x.h2)}</h2><div>${x.intro.map((t, i) => `<p${i ? ' style="margin-top:18px"' : ' class="lead"'}>${e(t)}</p>`).join('')}</div></div></section>
-<section class="sec" style="padding-top:0"><div class="wrap split"><h2>What we can do for you here</h2>${listLinks([svc('website-design'), svc('drone-video'), svc('custom-ads'), svc('local-seo')])}</div></section>
-<section class="sec" style="padding-top:0"><div class="wrap split"><h2>Who we work well with</h2><div>${ticks(x.focus)}<p style="margin-top:22px">We also work in ${x.nearby.slice(0, -1).join(', ')} and ${x.nearby.at(-1)}.</p></div></div></section>
-<section class="skyb sec"><div class="wrap"><h2>${x.city} and our other cities</h2>${map(x.slug)}</div></section>
-${close(`Let’s talk about your ${x.city} business.`)}` });
+${L ? `<section class="skyb sec"><div class="wrap"><h2>${e(L.plan.h)}</h2>${pts(L.plan.items)}</div></section>
+<section class="sec"><div class="wrap split"><h2>What we can do for you here</h2>${listLinks(['website-design', 'custom-app-development', 'local-seo', 'ad-management', 'website-maintenance'].map(svc))}</div></section>
+<section class="sec" style="padding-top:0"><div class="wrap split"><h2>Questions from ${x.city}</h2>${faq(L.faqs)}</div></section>` : `<section class="sec" style="padding-top:0"><div class="wrap split"><h2>What we can do for you here</h2>${listLinks([svc('website-design'), svc('custom-app-development'), svc('ad-management'), svc('local-seo')])}</div></section>
+<section class="sec" style="padding-top:0"><div class="wrap split"><h2>Who we work well with</h2><div>${ticks(x.focus)}</div></div></section>`}
+<section class="${L ? 'sec" style="padding-top:0' : 'skyb sec'}"><div class="wrap split"><h2>Nearby</h2><div><p class="lead">We also work in ${x.nearby.slice(0, -1).join(', ')} and ${x.nearby.at(-1)}.</p><p style="margin-top:14px">${g ? a('/areas/' + g.slug, 'All of ' + g.name) : a('/areas', 'All areas')}</p></div></div></section>
+${facts(L?.sources)}${close(`Let’s talk about your ${x.city} business.`)}` }); }
 
-// ---------- about, faq, contact, legal, thanks, 404 ----------
-page({ path: '/about', title: 'About Us', desc: 'Vivid Engine Solutions is a locally owned web, video and advertising team based in Tomball, Texas, working from Houston to Lafayette.', body: () => `
-${head([], 'About Vivid Engine', ABOUT[0])}
-<section class="sec"><div class="wrap split"><h2>One team, so it all matches</h2><div>${ABOUT.slice(1).map((t, i) => `<p class="${i ? '' : 'lead'}"${i ? ' style="margin-top:18px"' : ''}>${e(t)}</p>`).join('')}</div></div></section>
-<section class="skyb sec"><div class="wrap"><h2>What you can count on</h2>${pts([{ title: 'A person you can meet', text: 'We come to your business when we can. Phone works too.' }, { title: 'A price in writing', text: 'You approve the scope and the cost before we start.' }, { title: 'No false promises', text: 'We will not promise a Google ranking or a number of customers. We will tell you what we plan to do and why.' }])}</div></section>${close()}` });
-page({ path: '/faq', title: 'Questions and Answers', desc: 'Answers about website cost, timing, maintenance, drone video, custom ads and domain leasing from Vivid Engine Solutions.', ld: [faqLd([...FAQS, ...svc('drone-video').faqs, ...svc('custom-ads').faqs])], body: () => `
-${head([], 'Questions and answers', 'Straight answers on cost, timing and how we work.')}
-<section class="sec"><div class="wrap split"><h2>Websites and care</h2>${faq(FAQS)}</div></section>
-<section class="sec" style="padding-top:0"><div class="wrap split"><h2>Drone video</h2>${faq(svc('drone-video').faqs)}</div></section>
-<section class="sec" style="padding-top:0"><div class="wrap split"><h2>Custom ads</h2>${faq(svc('custom-ads').faqs)}</div></section>${close('Still have a question?')}` });
-page({ path: '/contact', title: 'Get a Free Quote', desc: 'Ask for a free quote on a website, drone video or custom ads. In person or by phone, from Greater Houston to SW Louisiana.', body: () => `
-${head([], 'Get a free quote', 'Tell us a little about your business. We reply within one business day.')}
-<section class="sec"><div class="wrap split wide">
-<form id="quote" action="/api/quote" method="post" novalidate data-sms="${SMS}">
+// ---------- consultation, demo preview, guides ----------
+const form = (preset, button) => `<form id="quote" action="/api/quote" method="post" novalidate data-sms="${SMS}">
 <label for="name">Your name<input id="name" name="name" autocomplete="name" required aria-describedby="name-err"><span class="err" id="name-err" role="alert"></span></label>
 <label for="business">Business name<input id="business" name="business" autocomplete="organization"></label>
 <label for="phone">Phone<input id="phone" name="phone" type="tel" autocomplete="tel" aria-describedby="phone-err"><span class="err" id="phone-err" role="alert"></span></label>
 <label for="email">Email<input id="email" name="email" type="email" autocomplete="email" aria-describedby="email-err"><span class="err" id="email-err" role="alert"></span></label>
-<label for="service">What do you need?<select id="service" name="service"><option value="not-sure">Not sure yet</option>${SERVICES.map(s => `<option value="${s.slug}">${e(s.name)}</option>`).join('')}</select></label>
+<label for="city">Your town<input id="city" name="city" autocomplete="address-level2"></label>
+<label for="service">What do you need?<select id="service" name="service">${[['not-sure', 'Not sure yet'], ['consultation', 'An in-person consultation'], ['demo-preview', 'A demo preview build'], ...SERVICES.map(s => [s.slug, s.name])].map(([v, t]) => `<option value="${v}"${v === preset ? ' selected' : ''}>${e(t)}</option>`).join('')}</select></label>
 <label for="reach">Best way to reach you<select id="reach" name="reach"><option value="phone">Phone call</option><option value="text">Text</option><option value="email">Email</option></select></label>
 <label class="full" for="message">Tell us about it<textarea id="message" name="message" maxlength="2000"></textarea></label>
 <div class="hp" aria-hidden="true"><label for="website">Leave this empty<input id="website" name="website" tabindex="-1" autocomplete="off"></label></div>
-<div class="full"><button class="btn" type="submit">Send my request</button></div>
+<div class="full"><button class="btn" type="submit">${button}</button></div>
 <p class="said" role="status" aria-live="polite"></p>
 <p class="full">We use your details only to answer you. ${a('/privacy', 'Privacy policy')}</p>
-</form>
+</form>`;
+const consult = [FAQS[10], FAQS[11],
+  { q: 'What should I bring?', a: 'Nothing special. If you have them: your logo, a few photos, your prices, and the names of two websites you like.' },
+  { q: 'What happens after we meet?', a: 'You get a written quote with the pages, features and price. No work starts, and nothing is charged, before you approve it.' }, FAQS[9]];
+page({ path: '/consultation', title: 'Free In-Person Website Consultation', desc: 'Meet with a local web team at your business in Southeast Texas or Southwest Louisiana. Free first consultation, written quote, demo previews available.', ld: [faqLd(consult)], body: () => `
+${head([], 'Sit down with a local web team', 'Tell us about your business in person or by phone. The first consultation is free, and you get a price in writing. We are a local team, not a giant corporation.', `<div class="row"><a class="btn" href="${TEL}">Call ${PHONE}</a><a class="btn line" href="${SMS}">Text us</a></div>`)}
+<section class="sec"><div class="wrap split wide"><div><h2 style="margin-bottom:28px">Pick a way to start</h2>${form('consultation', 'Ask for my consultation')}</div>
+<div><h2 style="font-size:1.6rem">What you can ask for</h2>${ticks(['A website on your own custom domain, from $999', 'An app, from $1,500', 'A demo preview build you open on your phone', 'Local SEO and visibility in AI answers', 'Google, Facebook and other ad campaigns, run for you', 'Upkeep, from light monthly care to full monitoring'])}</div></div></section>
+<section class="skyb sec"><div class="wrap"><h2>How it goes</h2>${steps([{ title: 'We come to you', text: 'Your shop, office, job site or kitchen table, anywhere from Greater Houston to Southwest Louisiana.' }, { title: 'You get it in writing', text: 'Pages, features and price. You decide in your own time.' }, { title: 'See a demo preview', text: 'If you want one, we build a working preview on a private link so you can try it first.' }, { title: 'We build and look after it', text: 'You approve it on your phone, we launch, and we can keep caring for it.' }])}</div></section>
+<section class="sec"><div class="wrap split"><h2>Good to know</h2>${faq(consult)}</div></section>` });
+const demo = [FAQS[11],
+  { q: 'Will the public see my demo?', a: 'No. It sits on a private link and is hidden from search engines. It goes public only if you approve the full build.' },
+  { q: 'Can I change things after I see it?', a: 'Yes, that is the point. Tell us what is wrong and what you like, and we use it to write the final plan and quote.' },
+  { q: 'Can you make a demo of an app?', a: 'Yes. For apps we can show a clickable version of the main screens, so you can test the idea before paying to build all of it.' }];
+page({ path: '/demo-preview', title: 'Demo Preview Builds: See Your Website First', desc: 'See your website or app idea working on your own phone before you approve the full build. Demo preview builds for SETX and SWLA businesses.', ld: [faqLd(demo)], body: () => `
+${head([], 'See it on your phone before you say yes', 'It is hard to picture a website from a quote. So after we meet, we can build a demo preview: a working first version with your name, your services and your photos, on a private link.', `<div class="row">${a('/contact#demo-preview', 'Ask for a demo preview', 'btn')}<a class="btn line" href="${SMS}">Text us</a></div>`)}
+<section class="sec"><div class="wrap"><h2>What a demo shows you</h2>${pts([{ title: 'Your first screen', text: 'What a customer sees in the first five seconds, with your name and what you do.' }, { title: 'How it feels on a phone', text: 'Tap the call button, open the menu, read a service page. You will know quickly if it is right.' }, { title: 'Your own look', text: 'Your colors, logo and real photos where you have them. We do not show you someone else’s site with your name on it.' }])}</div></section>
+<section class="skyb sec"><div class="wrap"><h2>How to get one</h2>${steps([{ title: 'Meet', text: 'A free consultation, in person or by phone.' }, { title: 'Agree what it covers', text: 'Which page or screens we build for the demo, and when you will have it.' }, { title: 'Open the link', text: 'On your phone, with your partner, at your own speed.' }, { title: 'Decide', text: 'Approve the full build from the written quote, ask for changes, or stop there.' }])}</div></section>
+<section class="sec"><div class="wrap split"><h2>Good to know</h2>${faq(demo)}</div></section>
+${close('Want to see yours?', 'Tell us your business and your town. We will set up a time to talk.', 'demo-preview')}` });
+page({ path: '/guides', title: 'Guides for Local Business Owners', desc: 'Plain guides for business owners in Southeast Texas and Southwest Louisiana: website costs and getting a new business online.', body: () => `
+${head([], 'Guides', 'Plain answers for people who own a business here and would rather be running it.')}
+<section class="sec"><div class="wrap">${listLinks(GUIDES.map(x => ({ path: '/guides/' + x.slug, name: x.name, short: x.short })))}</div></section>${close()}` });
+for (const g of GUIDES) page({ path: '/guides/' + g.slug, title: g.title, crumbName: g.name, desc: g.description, crumbs: [['/guides', 'Guides']],
+  ld: [{ '@context': 'https://schema.org', '@type': 'Article', headline: g.h1, description: g.description, datePublished: LASTMOD, dateModified: LASTMOD, mainEntityOfPage: ORIGIN + '/guides/' + g.slug, image: ORIGIN + '/social.jpg', author: { '@type': 'Organization', name: BUSINESS.brandName, url: ORIGIN + '/' }, publisher: { '@id': ORIGIN + '/#business', '@type': 'Organization', name: BUSINESS.brandName } }],
+  body: () => `
+${head([['/guides', 'Guides']], g.h1, g.lead)}
+<section class="sec" style="padding-top:clamp(28px,4vw,48px)"><div class="wrap"><div class="prose"><p>Updated ${UPDATED}</p>${g.parts.map(([h, ps]) => `<h2>${e(h)}</h2>${ps.map(p => `<p>${e(p)}</p>`).join('')}`).join('')}</div></div></section>
+${facts(g.sources)}<section class="sec" style="padding-top:0"><div class="wrap split"><h2>Where to next</h2>${listLinks([...GUIDES.filter(x => x !== g).map(x => ({ path: '/guides/' + x.slug, name: x.name, short: x.short })), ...REGIONS.map(x => ({ path: '/areas/' + x.slug, name: x.name, short: x.short })), svc('website-design')])}</div></section>${close()}` });
+
+// ---------- about, faq, contact, legal, thanks, 404 ----------
+page({ path: '/about', title: 'About Us', desc: 'Vivid Engine Solutions is a small, locally owned web, app and advertising team based in Tomball, Texas. We meet clients in person.', body: () => `
+${head([], 'About Vivid Engine', ABOUT[0])}
+<section class="sec"><div class="wrap split"><h2>One team, so it all matches</h2><div>${ABOUT.slice(1).map((t, i) => `<p class="${i ? '' : 'lead'}"${i ? ' style="margin-top:18px"' : ''}>${e(t)}</p>`).join('')}</div></div></section>
+<section class="skyb sec"><div class="wrap"><h2>What you can count on</h2>${pts([{ title: 'A person you can meet', text: 'We come to your business when we can. Phone works too.' }, { title: 'A price in writing', text: 'You approve the scope and the cost before we start.' }, { title: 'No false promises', text: 'We will not promise a Google ranking or a number of customers. We will tell you what we plan to do and why.' }])}</div></section>${close()}` });
+page({ path: '/faq', title: 'Questions and Answers', desc: 'Answers about website cost, timing, demo previews, custom domains, maintenance, drone video and ads from Vivid Engine Solutions.', ld: [faqLd([...FAQS, ...svc('drone-video').faqs, ...svc('custom-ads').faqs])], body: () => `
+${head([], 'Questions and answers', 'Straight answers on cost, timing and how we work.')}
+<section class="sec"><div class="wrap split"><h2>Websites and care</h2>${faq(FAQS)}</div></section>
+<section class="sec" style="padding-top:0"><div class="wrap split"><h2>Drone video</h2>${faq(svc('drone-video').faqs)}</div></section>
+<section class="sec" style="padding-top:0"><div class="wrap split"><h2>Custom ads</h2>${faq(svc('custom-ads').faqs)}</div></section>${close('Still have a question?')}` });
+page({ path: '/contact', title: 'Get a Free Quote', desc: 'Ask for a free quote on a website, app, SEO, ads or video. In person or by phone, from Greater Houston to SW Louisiana.', body: () => `
+${head([], 'Get a free quote', 'Tell us a little about your business. We reply within one business day.')}
+<section class="sec"><div class="wrap split wide">
+${form('not-sure', 'Send my request')}
 <div><h2 style="font-size:1.6rem">Other ways to reach us</h2><dl class="ways"><dt>Text or call</dt><dd><a href="${SMS}">Text us</a> or call <a href="${TEL}">${PHONE}</a></dd><dt>Email</dt><dd><a href="mailto:${EMAIL}" style="overflow-wrap:anywhere">${EMAIL}</a></dd><dt>Based in</dt><dd>Tomball, Texas. We come to you across our service area.</dd></dl></div>
 </div></section>` });
 for (const [k, d] of Object.entries(LEGAL)) page({ path: '/' + k, title: d.title, desc: d.description, body: () => `
@@ -228,12 +292,14 @@ if (!PREVIEW) await rm(join(out, 'logo-current.webp'));
 for (const f of ['style.css', 'site.js']) await cp(join(here, 'src', f), join(out, f));
 if (!PREVIEW) {
   const list = pages.filter(p => p.index);
-  await writeFile(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${list.map(p => `<url><loc>${ORIGIN}${p.path}</loc></url>`).join('\n')}\n</urlset>\n`);
+  await writeFile(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${list.map(p => `<url><loc>${ORIGIN}${p.path}</loc><lastmod>${LASTMOD}</lastmod></url>`).join('\n')}\n</urlset>\n`);
   await writeFile(join(out, 'robots.txt'), `User-agent: *\nDisallow: /api/\nAllow: /\n\nSitemap: ${ORIGIN}/sitemap.xml\n`);
   // Old addresses that people or Google may still have.
-  const R = { '/quote': '/contact', '/consultation': '/contact', '/start': '/contact', '/support': '/contact', '/help': '/faq', '/process': '/', '/portfolio': '/services', '/privacy-policy': '/privacy', '/legal': '/terms', '/legal/privacy': '/privacy', '/legal/*': '/terms',
+  // Short plain-text summary for AI tools that look for it. Google does not use it; it costs nothing to keep correct.
+  await writeFile(join(out, 'llms.txt'), `# ${BUSINESS.brandName}\n\n> ${business.description}\n\nContact: ${PHONE} (call or text), ${EMAIL}. Based in Tomball, Texas. Meets clients in person from Greater Houston through Southeast Texas to Southwest Louisiana. No office in Beaumont or Lake Charles.\n\nPrices: ${PLANS.map(p => `${p.name} ${p.startingFrom ? 'from ' : ''}${usd(p.price)}${p.billing === 'monthly' ? ' a month' : ' one time'}`).join('; ')}. Written quote before any work starts.\n\n## Pages\n${list.filter(p => !['/privacy', '/terms'].includes(p.path)).map(p => `- [${p.title}](${ORIGIN}${p.path}): ${p.desc}`).join('\n')}\n`);
+  const R = { '/quote': '/contact', '/start': '/consultation', '/demo': '/demo-preview', '/domain-leasing': '/custom-domains', '/domains': '/custom-domains', '/setx': '/areas/southeast-texas', '/swla': '/areas/southwest-louisiana', '/support': '/contact', '/help': '/faq', '/process': '/', '/portfolio': '/services', '/privacy-policy': '/privacy', '/legal': '/terms', '/legal/privacy': '/privacy', '/legal/*': '/terms',
     '/service-areas': '/areas', '/service-areas/beaumont-tx': '/areas/beaumont', '/service-areas/lake-charles-la': '/areas/lake-charles', '/service-areas/*': '/areas', '/locations/beaumont-web-design': '/areas/beaumont', '/locations/lake-charles-app-development': '/areas/lake-charles',
-    '/services/website-maintenance': '/maintenance', '/services/domain-leasing': '/domain-leasing', '/services/ai-business-help': '/services', '/pricing/*': '/pricing', '/video': '/services/video-production', '/video/*': '/services/video-production', '/build': '/services/website-design', '/build/*': '/services/website-design', '/business/*': '/services', '/vivid-estimator': '/pricing' };
+    '/services/website-maintenance': '/maintenance', '/services/domain-leasing': '/custom-domains', '/services/google-ads': '/services/ad-management', '/services/website-care': '/maintenance', '/services/ai-business-help': '/services', '/pricing/*': '/pricing', '/video': '/services/video-production', '/video/*': '/services/video-production', '/build': '/services/website-design', '/build/*': '/services/website-design', '/business/*': '/services', '/vivid-estimator': '/pricing' };
   await writeFile(join(out, '_redirects'), Object.entries(R).map(([k, v]) => `${k} ${v} 301`).join('\n') + '\n');
   await writeFile(join(out, '_headers'), `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: DENY\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n  Strict-Transport-Security: max-age=31536000\n  Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'\n/*.woff2\n  Cache-Control: public, max-age=31536000, immutable\n/*.webp\n  Cache-Control: public, max-age=604800\n`);
 }
