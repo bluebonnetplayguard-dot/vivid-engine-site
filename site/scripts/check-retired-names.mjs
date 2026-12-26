@@ -20,13 +20,16 @@ function* files(path) {
   for (const name of readdirSync(path)) if (!SKIP_DIRS.has(name)) yield* files(join(path, name));
 }
 
+// The new site's built pages carry the legal line in the footer, the schema "legalName", and the policy pages.
+const builtLegal = (rel, line) => /^web\/(?:public|preview)\//.test(rel) && (/\/(?:privacy|terms)\.html$/.test(rel) || line.includes('is a d/b/a of') || line.includes('"legalName"'));
+
 const problems = [];
 for (const file of files(repo)) {
   const rel = prefix + relative(repo, file).split(sep).join('/');
   if (SELF.has(rel)) continue;
   readFileSync(file, 'utf8').split('\n').forEach((line, i) => {
     for (const { text, why } of RETIRED) if (line.includes(text)) problems.push(`${rel}:${i + 1}  "${text}" is retired (${why})`);
-    if (line.includes(LEGAL_NAME) && !LEGAL_NAME_ALLOWED.includes(rel))
+    if (line.includes(LEGAL_NAME) && !LEGAL_NAME_ALLOWED.includes(rel) && !builtLegal(rel, line))
       problems.push(`${rel}:${i + 1}  "${LEGAL_NAME}" may only appear in the legal line, policy pages, Partner Agreement and receipts. Use BUSINESS.brandName here.`);
   });
 }

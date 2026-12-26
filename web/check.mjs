@@ -13,7 +13,7 @@ for (const f of files) {
   if (/undefined|\[object|\bNaN\b|—|lorem|TODO/.test(h.replace(/<script[\s\S]*?<\/script>/g, ''))) bad.push(`${f}: leftover text`);
   for (const m of h.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)) JSON.parse(m[1]);
   for (const [, u] of h.matchAll(/(?:href|src)="([^"]+)"/g)) {
-    if (/^(https?:|mailto:|tel:|data:)/.test(u)) continue; links++;
+    if (/^(https?:|mailto:|tel:|sms:|data:)/.test(u)) continue; links++;
     let [p, hash] = u.split('#'); let t = p === '' ? me : p.startsWith('/') ? join(root, p === '/' ? 'index.html' : p) : resolve(dirname(me), p);
     if (!/\.\w+$/.test(t)) t += '.html';
     try { await access(t); } catch { bad.push(`${f}: broken link ${u}`); continue; }

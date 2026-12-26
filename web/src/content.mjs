@@ -15,7 +15,9 @@ const { FAQS: RAWFAQ } = await import(pathToFileURL(tmp).href); await rm(tmp);
 
 export const EMAIL = 'info@vividenginesolutions.com';
 // CONFIRM WITH OWNER: this is the number the old site showed. One place to change it: site/src/config/business.ts
-export const PHONE = BUSINESS.whatsappDisplay;
+// The phone number on the whole site. Change it here only, then rebuild. Text and call, no WhatsApp on this line.
+export const PHONE = '(346) 913-1275';
+export const PHONE_E164 = '+1' + PHONE.replace(/\D/g, '');
 export const usd = n => '$' + n.toLocaleString('en-US');
 
 export const FAQS = RAWFAQ.map(f => ({ q: f.q, a: f.a.replace('Yes — that’s the point. One vendor', 'Yes. One vendor') }));
@@ -96,7 +98,7 @@ export const LEGAL = {
   privacy: { title: 'Privacy policy', description: 'What Vivid Engine Solutions collects when you ask for a quote, how it is used, and your choices.',
     intro: `This policy explains what ${entity}, collects through vividenginesolutions.com, how we use it, and your choices. We do not sell personal information.`,
     parts: [
-      ['What we collect', ['When you ask for a quote we collect what you type in the form: your name, business, phone, email, city and message. If you contact us by phone, email or WhatsApp, we keep that conversation to help you.', 'Our hosting provider, Cloudflare, processes basic technical data such as your browser type and IP address to deliver the site and protect it from abuse.']],
+      ['What we collect', ['When you ask for a quote we collect what you type in the form: your name, business, phone, email, city and message. If you contact us by phone, text or email, we keep that conversation to help you.', 'Our hosting provider, Cloudflare, processes basic technical data such as your browser type and IP address to deliver the site and protect it from abuse.']],
       ['How we use it', ['To answer you, prepare quotes, do the work you hire us for, and keep the records the law requires.']],
       ['Cookies', ['This website does not set advertising or analytics cookies.']],
       ['Client systems we build', ['Data you or your customers enter into a website, CRM or POS we build for you belongs to you and is used only to run and support those tools.']],

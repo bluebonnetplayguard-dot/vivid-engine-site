@@ -32,7 +32,7 @@
     document.addEventListener('click', e => { if (menu.open && !menu.contains(e.target)) menu.open = false; });
   }
 }
-// Quote form. If the request cannot be saved, the person gets their message back as a ready WhatsApp link, so no lead is lost.
+// Quote form. If the request cannot be saved, the person gets their message back as a ready text message, so no lead is lost.
 {
   const form = document.getElementById('quote');
   if (form) {
@@ -45,7 +45,7 @@
     };
     const say = (text, link) => {
       said.className = 'said box'; said.textContent = text + ' ';
-      if (link) { const a = document.createElement('a'); a.href = link; a.textContent = 'Send it on WhatsApp instead'; said.append(a); }
+      if (link) { const a = document.createElement('a'); a.href = link; a.textContent = 'Send it as a text instead'; said.append(a); }
     };
     form.addEventListener('submit', async e => {
       e.preventDefault();
@@ -56,13 +56,13 @@
       if (!okName || !okReach || !okMail) { form.querySelector('[aria-invalid=true]').focus(); return; }
       if (document.body.dataset.preview) { say('This is the private preview, so nothing was sent. On the live site this is where the thank-you message shows.'); return; }
       const text = `Hi Vivid Engine, this is ${d.name}${d.business ? ' from ' + d.business : ''}. I'd like a quote for: ${service.selectedOptions[0].text}. ${d.message}`;
-      const wa = form.dataset.wa + '?text=' + encodeURIComponent(text.trim());
+      const sms = form.dataset.sms + '?&body=' + encodeURIComponent(text.trim());
       send.disabled = true; send.textContent = 'Sending your request';
       try {
         const r = await fetch('/api/quote', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(d) });
         if (!r.ok) throw new Error();
         form.reset(); say('Thanks. We have your request and will reply within one business day.');
-      } catch { say('Your request did not go through.', wa); }
+      } catch { say('Your request did not go through.', sms); }
       send.disabled = false; send.textContent = label;
     });
   }

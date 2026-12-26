@@ -4,11 +4,11 @@
 import { mkdir, writeFile, cp, rm, readFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { BUSINESS, AREAS, PLANS, ADD_ONS, SERVICES, FAQS, ABOUT, LEGAL, EMAIL, PHONE, usd, svc } from './src/content.mjs';
+import { BUSINESS, AREAS, PLANS, ADD_ONS, SERVICES, FAQS, ABOUT, LEGAL, EMAIL, PHONE, PHONE_E164, usd, svc } from './src/content.mjs';
 
 const PREVIEW = process.argv[2] === 'preview';
 const here = dirname(fileURLToPath(import.meta.url)), out = join(here, PREVIEW ? 'preview' : 'public');
-const ORIGIN = BUSINESS.domain, WA = BUSINESS.whatsappLink, TEL = 'tel:' + BUSINESS.whatsappTelephone.replace(/-/g, '');
+const ORIGIN = BUSINESS.domain, SMS = 'sms:' + PHONE_E164, TEL = 'tel:' + PHONE_E164;
 const UPDATED = 'December 26, 2026';
 const e = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -69,7 +69,7 @@ ${html}
 <div>${mark('#fff', '#FF4F86')}<p>${e(BUSINESS.regionLine)}.<br>${e(BUSINESS.brandLine)}</p></div>
 <div><h2>Services</h2><ul>${SERVICES.map(s => `<li>${a(s.path, e(s.name))}</li>`).join('')}</ul></div>
 <div><h2>Areas</h2><ul>${AREAS.map(x => `<li>${a('/areas/' + x.slug, `${x.city}, ${x.state}`)}</li>`).join('')}</ul></div>
-<div><h2>Contact</h2><ul><li><a href="${WA}">WhatsApp ${PHONE}</a></li><li><a href="mailto:${EMAIL}">Email us</a></li><li>${a('/contact', 'Get a free quote')}</li><li>${a('/pricing', 'Pricing')}</li><li>${a('/faq', 'Questions')}</li><li>${a('/about', 'About')}</li></ul></div>
+<div><h2>Contact</h2><ul><li><a href="${SMS}">Text ${PHONE}</a></li><li><a href="${TEL}">Call us</a></li><li><a href="mailto:${EMAIL}">Email us</a></li><li>${a('/contact', 'Get a free quote')}</li><li>${a('/pricing', 'Pricing')}</li><li>${a('/faq', 'Questions')}</li><li>${a('/about', 'About')}</li></ul></div>
 </div><div class="fine"><p>${e(BUSINESS.legalLine)} ${a('/privacy', 'Privacy')} and ${a('/terms', 'terms')}.</p><p>The pictures on this site are illustrations, not photos of client projects.</p></div></div></footer>
 <script src="${file('site.js')}"></script>${PREVIEW && path === '/contact' ? '\n' + HOT : ''}
 </body>
@@ -82,7 +82,7 @@ const HOT = PREVIEW ? await readFile(join(here, 'src/preview-keep-form.html'), '
 const crumb = (trail, here) => `<nav class="crumb" aria-label="Breadcrumb">${[['/', 'Home'], ...trail].map(([p, t]) => a(p, t) + '<span aria-hidden="true">/</span>').join('')}<span aria-current="page">${e(here)}</span></nav>`;
 const head = (trail, h1, lead, extra = '') => `<section class="blue"><div class="wrap head">${crumb(trail, h1)}<h1>${e(h1)}</h1><p class="lead">${e(lead)}</p>${extra}</div></section>`;
 const close = (h = 'Tell us what you want people to see.', p = 'The first conversation is free, in person or by phone. You get a written quote before any work starts.', slug = '') =>
-  `<section class="close"><div class="wrap"><h2>${e(h)}</h2><div><p>${e(p)}</p><div class="row">${quote(slug, 'btn ink')}<a class="btn line" href="${WA}">WhatsApp us</a></div></div></div></section>`;
+  `<section class="close"><div class="wrap"><h2>${e(h)}</h2><div><p>${e(p)}</p><div class="row">${quote(slug, 'btn ink')}<a class="btn line" href="${SMS}">Text us</a></div></div></div></section>`;
 const faq = list => `<div class="faq">${list.map(f => `<details><summary>${e(f.q)}</summary><p>${e(f.a)}</p></details>`).join('')}</div>`;
 const faqLd = list => ({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: list.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
 const ticks = list => `<ul class="ticks">${list.map(t => `<li>${e(t)}</li>`).join('')}</ul>`;
@@ -125,7 +125,7 @@ const main3 = [
 ];
 const business = {
   '@context': 'https://schema.org', '@type': 'ProfessionalService', '@id': ORIGIN + '/#business', name: BUSINESS.brandName, legalName: BUSINESS.legalName, url: ORIGIN + '/',
-  image: ORIGIN + '/social.jpg', logo: ORIGIN + '/icon-512.png', email: EMAIL, telephone: BUSINESS.whatsappTelephone,
+  image: ORIGIN + '/social.jpg', logo: ORIGIN + '/icon-512.png', email: EMAIL, telephone: PHONE_E164,
   address: { '@type': 'PostalAddress', addressLocality: 'Tomball', addressRegion: 'TX', addressCountry: 'US' },
   areaServed: AREAS.map(x => ({ '@type': 'City', name: `${x.city}, ${x.state === 'TX' ? 'Texas' : 'Louisiana'}` })),
   makesOffer: SERVICES.map(s => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.name, url: ORIGIN + s.path } })),
@@ -199,7 +199,7 @@ ${head([], 'Questions and answers', 'Straight answers on cost, timing and how we
 page({ path: '/contact', title: 'Get a Free Quote', desc: 'Ask for a free quote on a website, drone video or custom ads. In person or by phone, from Greater Houston to SW Louisiana.', body: () => `
 ${head([], 'Get a free quote', 'Tell us a little about your business. We reply within one business day.')}
 <section class="sec"><div class="wrap split wide">
-<form id="quote" action="/api/quote" method="post" novalidate data-wa="${WA}">
+<form id="quote" action="/api/quote" method="post" novalidate data-sms="${SMS}">
 <label for="name">Your name<input id="name" name="name" autocomplete="name" required aria-describedby="name-err"><span class="err" id="name-err" role="alert"></span></label>
 <label for="business">Business name<input id="business" name="business" autocomplete="organization"></label>
 <label for="phone">Phone<input id="phone" name="phone" type="tel" autocomplete="tel" aria-describedby="phone-err"><span class="err" id="phone-err" role="alert"></span></label>
@@ -212,7 +212,7 @@ ${head([], 'Get a free quote', 'Tell us a little about your business. We reply w
 <p class="said" role="status" aria-live="polite"></p>
 <p class="full">We use your details only to answer you. ${a('/privacy', 'Privacy policy')}</p>
 </form>
-<div><h2 style="font-size:1.6rem">Other ways to reach us</h2><dl class="ways"><dt>WhatsApp or call</dt><dd><a href="${WA}">WhatsApp</a> or <a href="${TEL}">${PHONE}</a></dd><dt>Email</dt><dd><a href="mailto:${EMAIL}" style="overflow-wrap:anywhere">${EMAIL}</a></dd><dt>Based in</dt><dd>Tomball, Texas. We come to you across our service area.</dd></dl></div>
+<div><h2 style="font-size:1.6rem">Other ways to reach us</h2><dl class="ways"><dt>Text or call</dt><dd><a href="${SMS}">Text us</a> or call <a href="${TEL}">${PHONE}</a></dd><dt>Email</dt><dd><a href="mailto:${EMAIL}" style="overflow-wrap:anywhere">${EMAIL}</a></dd><dt>Based in</dt><dd>Tomball, Texas. We come to you across our service area.</dd></dl></div>
 </div></section>` });
 for (const [k, d] of Object.entries(LEGAL)) page({ path: '/' + k, title: d.title, desc: d.description, body: () => `
 ${head([], d.title, d.intro)}

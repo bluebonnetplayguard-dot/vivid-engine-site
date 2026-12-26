@@ -13,7 +13,7 @@ export function readLead(input) {
 async function quote(request, env, ctx) {
   const json = (request.headers.get('content-type') || '').includes('application/json');
   const done = (status, ok) => json ? Response.json({ ok }, { status })
-    : ok ? Response.redirect(new URL('/thanks', request.url), 303) : new Response('Your request did not go through. Please WhatsApp or email us instead.', { status });
+    : ok ? Response.redirect(new URL('/thanks', request.url), 303) : new Response('Your request did not go through. Please text or email us instead.', { status });
   const origin = request.headers.get('origin');
   if (origin && origin !== new URL(request.url).origin) return done(403, false);
   if (Number(request.headers.get('content-length') || 0) > 20000) return done(413, false);

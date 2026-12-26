@@ -30,7 +30,9 @@ Launched December 26, 2026 on the owner's word. A push to `main` builds and publ
 - Quote requests are saved in the KV storage `vivid-engine-leads`, one entry each, named by time (Cloudflare dashboard, Storage and databases, KV).
 - No alert goes out yet. To email each request, set `SENDGRID_API_KEY` (secret), `LEAD_FROM` and `LEAD_TO` on the Worker.
 
-Still for the owner: confirm the phone number (`site/src/config/business.ts`), and read the privacy and terms pages, which are cut down from drafts that were never marked as reviewed.
+Phone: (346) 913-1275 since December 26, 2026, on the owner's word. It is set once, as `PHONE` in `web/src/content.mjs`. The old app in `site/` and `backend/` still holds the earlier number and is not live.
+
+Still for the owner: read the privacy and terms pages, which are cut down from drafts that were never marked as reviewed.
 
 ## What the old app did that this site does not
 Client sign-in and portal, AI search, video studio, online checkout, and any leads or accounts saved in the old database. Those need the old backend and its data.
