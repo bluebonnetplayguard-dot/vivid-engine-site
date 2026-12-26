@@ -20,7 +20,8 @@ const href = path => {
   const [p, hash] = path.split('#'); const f = p === '/' ? 'index.html' : p.slice(1) + '.html';
   return up() + f + (hash ? '#' + hash : '');
 };
-const file = f => (PREVIEW ? up() : '/') + f;
+let here404 = false; // the 404 page can appear at any depth, so it needs absolute paths
+const file = f => (PREVIEW || !here404 ? up() || './' : '/') + f;
 const a = (path, text, cls = '') => `<a${cls ? ` class="${cls}"` : ''} href="${href(path)}">${text}</a>`;
 
 const V = 'M0 0H105L225 210 345 0H450L225 393Z', E = 'M429 83H595L554 155H491L462.5 205H530L489 277H421.5L395 323H523L483 393H251.5Z';
@@ -30,7 +31,7 @@ const quote = (slug = '', cls = 'btn') => a('/contact' + (slug ? '#' + slug : ''
 
 const pages = [];
 function page({ path, title, desc, body, ld = [], index = true, crumbs = [] }) {
-  depth = path.split('/').length - 2;
+  depth = path.split('/').length - 2; here404 = path === '/404';
   const html = typeof body === 'function' ? body() : body;
   const nav = NAV.map(([p, t]) => `<a href="${href(p)}"${path === p || path.startsWith(p + '/') ? ' aria-current="page"' : ''}>${t}</a>`).join('');
   const full = title.includes('Vivid Engine') ? title : `${title} | Vivid Engine`;

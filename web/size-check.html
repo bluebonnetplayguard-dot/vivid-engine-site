@@ -1,0 +1,5 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>Size check</title>
+<!-- Shows built pages side by side at real phone width. Add ?p=index.html,contact.html&w=390&h=844&y=0 -->
+<style>body{margin:0;display:flex;gap:16px;background:#ccc;font:14px system-ui}iframe{border:0;background:#fff;flex:none}</style>
+<script>{const q=new URLSearchParams(location.search),w=+q.get('w')||390,h=+q.get('h')||844,ys=(q.get('y')||'0').split(',');
+(q.get('p')||'index.html').split(',').forEach((p,i)=>{const f=document.createElement('iframe');f.width=w;f.height=h;f.src='public/'+p.replace(/[^a-z0-9/.-]/g,'');f.title=p;f.onload=()=>{const d=f.contentDocument;d.documentElement.style.scrollBehavior='auto';f.contentWindow.scrollTo(0,+(ys[i]??ys[0]))};document.body.append(f)})}</script></html>
