@@ -113,9 +113,9 @@ const drone = `<div class="drone" style="--x:-6%;--y:60%" aria-hidden="true"><sv
 const EG = [
   { id: 'cafe', pin: 'The café', x: 73, y: 24, dx: 57, dy: 12, slug: 'website-design', h: 'Someone looks up a café nearby.', p: 'They want the hours, the menu and a table. The website answers in one screen.', link: 'See website design',
     mock: '<div class="mock m-site" role="img" aria-label="Example phone website for a made-up café, with buttons for the menu and booking a table"><div class="phone" aria-hidden="true"><b>Coffee by the water</b><span>Open until 9 tonight</span><i>Book a table</i><i>See the menu</i></div></div>' },
-  { id: 'marina', pin: 'The marina', x: 32, y: 88, dx: 20, dy: 66, slug: 'drone-video', h: 'The marina wants to show the whole dock.', p: 'A drone gets every slip and the way in from the water in a single shot.', link: 'See drone video',
+  { id: 'marina', pin: 'The marina', x: 30, y: 85, dx: 20, dy: 66, slug: 'drone-video', h: 'The marina wants to show the whole dock.', p: 'A drone gets every slip and the way in from the water in a single shot.', link: 'See drone video',
     mock: '<div class="mock m-clip" role="img" aria-label="Example drone framing over the illustrated marina"></div>' },
-  { id: 'road', pin: 'The road', x: 86, y: 62, dx: 92, dy: 46, slug: 'custom-ads', h: 'Cars pass all day without stopping.', p: 'One ad, cut to fit a banner, a phone and a yard sign, gives them a reason to turn in.', link: 'See custom ads',
+  { id: 'road', pin: 'The road', x: 81, y: 60, dx: 92, dy: 46, slug: 'custom-ads', h: 'Cars pass all day without stopping.', p: 'One ad, cut to fit a banner, a phone and a yard sign, gives them a reason to turn in.', link: 'See custom ads',
     mock: '<div class="mock m-ads" role="img" aria-label="One made-up café ad shown in three shapes: banner, square and yard sign"><div aria-hidden="true">Turn in. Coffee’s on.</div><div aria-hidden="true">Coffee’s on.</div><div aria-hidden="true">Next right</div></div>' },
 ];
 const main3 = [

@@ -95,7 +95,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 @media(max-width:1179px){
   .say,.eg{width:auto;max-width:680px}
   .town{position:relative;height:auto;width:min(760px,calc(100% + var(--pad)));margin:-60px calc(var(--pad)*-1) 0 auto}
-  .eg{margin-top:-26px}
+  .eg{margin-top:-12px}
 }
 @media(max-width:860px){
   .say{padding-block:34px 30px}
