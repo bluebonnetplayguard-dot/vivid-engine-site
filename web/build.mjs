@@ -129,7 +129,7 @@ const main3 = [
 const LOCAL3 = () => [
   { title: 'We meet you in person', text: 'At your shop, office or job site. You talk to the people who do the work, and the first consultation is free.' },
   { title: 'See a free demo preview', text: 'We can build a working preview on a private link, so you see it on your own phone before you approve the full build.' },
-  { title: 'Your own custom domain', text: 'A web address and email that match your business name, set up for you, so you look established from day one.' },
+  { title: 'A custom domain', text: 'A web address and email that match your business name, set up for you, so you look established from day one.' },
   { title: 'Care that fits', text: 'From light monthly upkeep to full monitoring with edits and a report. You choose, and you can change it.' },
 ];
 const business = {
@@ -239,7 +239,7 @@ const consult = [FAQS[10], FAQS[11],
 page({ path: '/consultation', title: 'Free In-Person Website Consultation', desc: 'Meet with a local web team at your business in Southeast Texas or Southwest Louisiana. Free first consultation, free demo previews, written quote.', ld: [faqLd(consult)], body: () => `
 ${head([], 'Sit down with a local web team', 'Tell us about your business in person or by phone. The first consultation is free, and you get a price in writing. We are a local team, not a giant corporation.', `<div class="row"><a class="btn" href="${TEL}">Call ${PHONE}</a><a class="btn line" href="${SMS}">Text us</a></div>`)}
 <section class="sec"><div class="wrap split wide"><div><h2 style="margin-bottom:28px">Pick a way to start</h2>${form('consultation', 'Ask for my consultation')}</div>
-<div><h2 style="font-size:1.6rem">What you can ask for</h2>${ticks(['A website on your own custom domain, from $999', 'An app, from $1,500', 'A free demo preview you open on your phone', 'Local SEO and visibility in AI answers', 'Google, Facebook and other ad campaigns, run for you', 'Upkeep, from light monthly care to full monitoring'])}</div></div></section>
+<div><h2 style="font-size:1.6rem">What you can ask for</h2>${ticks(['A website on a custom domain, from $999', 'An app, from $1,500', 'A free demo preview you open on your phone', 'Local SEO and visibility in AI answers', 'Google, Facebook and other ad campaigns, run for you', 'Upkeep, from light monthly care to full monitoring'])}</div></div></section>
 <section class="skyb sec"><div class="wrap"><h2>How it goes</h2>${steps([{ title: 'We come to you', text: 'Your shop, office, job site or kitchen table, anywhere from Greater Houston to Southwest Louisiana.' }, { title: 'You get it in writing', text: 'Pages, features and price. You decide in your own time.' }, { title: 'See a demo preview', text: 'If you want one, we build a working preview on a private link so you can try it first.' }, { title: 'We build and look after it', text: 'You approve it on your phone, we launch, and we can keep caring for it.' }])}</div></section>
 <section class="sec"><div class="wrap split"><h2>Good to know</h2>${faq(consult)}</div></section>` });
 const demo = [FAQS[11],

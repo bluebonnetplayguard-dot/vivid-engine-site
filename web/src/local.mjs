@@ -187,7 +187,7 @@ export const GUIDES = [
     parts: [
       ['1. Settle the legal name', ['Texas: an LLC or corporation using another name files an assumed name certificate with the Secretary of State, $25. A sole owner files with the county clerk. Louisiana: trade names are registered with the Secretary of State.', 'A filing does not by itself give you the only right to a name, so search for it first.']],
       ['2. Choose a web address that matches', ['Short, easy to say over the phone, and close to your business name. Know who it is registered to and what happens to it if you change providers. Get that in writing.']],
-      ['3. Set up a business email', ['An address at your own web address looks established on a quote. It also keeps business mail out of your personal inbox.']],
+      ['3. Set up a business email', ['An address that matches your web address looks established on a quote. It also keeps business mail out of your personal inbox.']],
       ['4. Claim your Google Business Profile', ['It is free. Google allows it for businesses that customers visit or that travel to customers. If you work from home and go to customers, hide your address and list the areas you serve. Use your real business name with no extra words. Google will ask you to verify, often with a short video.']],
       ['5. Put up a small, complete website', ['Five good pages beat twenty thin ones: home, main services, about, area served and contact. Match the name, phone and hours to your Google listing exactly.']],
       ['6. Ask for your first reviews', ['Ask every real customer, the same day, with a direct link. Never pay for reviews or write your own.']],
