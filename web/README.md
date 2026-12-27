@@ -28,7 +28,8 @@ The pictures were made with Canva's AI image tool for this site. They are illust
 Launched December 26, 2026 on the owner's word. A push to `main` builds and publishes through the Cloudflare Worker `vivid-engine-site`.
 - `vividenginesolutions.com` is attached to that Worker. One redirect rule sends `www` and plain http to the https address. Mail records were left alone.
 - Quote requests are saved in the KV storage `vivid-engine-leads`, one entry each, named by time (Cloudflare dashboard, Storage and databases, KV).
-- No alert goes out yet. To email each request, set `SENDGRID_API_KEY` (secret), `LEAD_FROM` and `LEAD_TO` on the Worker.
+- No alert goes out until `SENDGRID_API_KEY` (secret), `LEAD_FROM` and `LEAD_TO` are configured on the Worker. Each successful JSON submission returns `leadId`, an immutable reference recorded with the lead. A configured notification begins as `pending`; inspect `notification:<leadId>` for `accepted-by-provider` or `failed`. Acceptance is not proof of inbox delivery. A missing notification record requires manual review; automatic retry and CRM sync are not included here.
+- The browser checks the API receipt before clearing the form and emits a local `vivid:inquiry-saved` event without personal data. This is not a connected ad-platform conversion. Configure and verify consent-aware tracking separately before advertising.
 
 Phone: (346) 913-1275 since December 26, 2026, on the owner's word. It is set once, as `PHONE` in `web/src/content.mjs`. The old app in `site/` and `backend/` still holds the earlier number and is not live.
 
