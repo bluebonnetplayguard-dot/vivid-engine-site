@@ -32,7 +32,7 @@
     document.addEventListener('click', e => { if (menu.open && !menu.contains(e.target)) menu.open = false; });
   }
 }
-// Quote form. If the request cannot be saved, the person gets their message back as a ready text message, so no lead is lost.
+// Quote form. Show a receipt only after the API confirms durable storage; preserve input on failure.
 {
   const form = document.getElementById('quote');
   if (form) {
@@ -60,9 +60,13 @@
       send.disabled = true; send.textContent = 'Sending your request';
       try {
         const r = await fetch('/api/quote', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(d) });
-        if (!r.ok) throw new Error();
-        form.reset(); say('Thanks. We have your request and will reply within one business day.');
-      } catch { say('Your request did not go through.', sms); }
+        if (!r.ok) throw new Error('Request rejected');
+        const receipt = await r.json();
+        if (receipt.ok !== true || typeof receipt.leadId !== 'string' || !/^[0-9a-f-]{36}$/i.test(receipt.leadId)) throw new Error('Missing receipt');
+        form.reset(); say('Thanks. We have your request and will reply within one business day. Reference: ' + receipt.leadId);
+        // A future, consent-aware conversion integration can listen to this event. No contact data sent.
+        window.dispatchEvent(new CustomEvent('vivid:inquiry-saved'));
+      } catch { say('We could not confirm your request was received. Your details are still here. Please try again or use the optional text link.', sms); }
       send.disabled = false; send.textContent = label;
     });
   }

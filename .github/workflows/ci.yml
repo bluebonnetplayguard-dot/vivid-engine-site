@@ -9,6 +9,15 @@ permissions:
   contents: read
 
 jobs:
+  static-website:
+    name: Static website (links and quote API)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: node web/check.mjs && node --test web/worker.test.mjs
+
   secret-scan:
     name: Secret scan (gitleaks)
     runs-on: ubuntu-latest
