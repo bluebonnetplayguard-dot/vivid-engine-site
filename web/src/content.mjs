@@ -98,7 +98,7 @@ export const LEGAL = {
   privacy: { title: 'Privacy policy', description: 'What Vivid Engine Solutions collects when you ask for a quote, how it is used, and your choices.',
     intro: `This policy explains what ${entity}, collects through vividenginesolutions.com, how we use it, and your choices. We do not sell personal information.`,
     parts: [
-      ['What we collect', ['When you ask for a quote we collect what you type in the form: your name, business, phone, email, city and message. If you contact us by phone, text or email, we keep that conversation to help you.', 'Our hosting provider, Cloudflare, processes basic technical data such as your browser type and IP address to deliver the site and protect it from abuse.']],
+      ['What we collect', ['When you ask for a quote we collect what you type in the form: your name, business, phone, email, city and message. We also note which ad or link brought you to the site. If you contact us by phone, text or email, we keep that conversation to help you.', 'Our hosting provider, Cloudflare, processes basic technical data such as your browser type and IP address to deliver the site and protect it from abuse.']],
       ['How we use it', ['To answer you, prepare quotes, do the work you hire us for, and keep the records the law requires.']],
       ['Cookies', ['This website does not set advertising or analytics cookies.']],
       ['Client systems we build', ['Data you or your customers enter into a website, CRM or POS we build for you belongs to you and is used only to run and support those tools.']],

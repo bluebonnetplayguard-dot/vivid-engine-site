@@ -32,6 +32,12 @@
     document.addEventListener('click', e => { if (menu.open && !menu.contains(e.target)) menu.open = false; });
   }
 }
+// Which ad or link brought this visit? Kept in this tab only (no cookie) and sent along with a request, so the owner knows what works.
+{
+  const q = new URLSearchParams(location.search), keep = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'gbraid', 'wbraid', 'fbclid'];
+  const tag = keep.filter(k => q.get(k)).map(k => k.replace('utm_', '') + '=' + q.get(k).slice(0, 90)).join(' ');
+  try { if (tag) sessionStorage.setItem('ve-source', `${location.pathname} ${tag}`.slice(0, 300)); } catch {}
+}
 // Quote form. If the request cannot be saved, the person gets their message back as a ready text message, so no lead is lost.
 {
   const form = document.getElementById('quote');
@@ -50,6 +56,7 @@
     form.addEventListener('submit', async e => {
       e.preventDefault();
       const d = Object.fromEntries(new FormData(form));
+      try { d.source = sessionStorage.getItem('ve-source') || ''; } catch {}
       const okName = mark('name', d.name.trim() ? '' : 'Enter your name.');
       const okReach = mark('phone', d.phone.trim() || d.email.trim() ? '' : 'Enter a phone number or an email so we can reach you.');
       const okMail = mark('email', !d.email.trim() || /^\S+@\S+\.\S+$/.test(d.email.trim()) ? '' : 'Check the email address.');
@@ -58,11 +65,15 @@
       const text = `Hi Vivid Engine, this is ${d.name}${d.business ? ' from ' + d.business : ''}. I'd like a quote for: ${service.selectedOptions[0].text}. ${d.message}`;
       const sms = form.dataset.sms + '?&body=' + encodeURIComponent(text.trim());
       send.disabled = true; send.textContent = 'Sending your request';
+      const stop = new AbortController(), late = setTimeout(() => stop.abort(), 20000); // a weak signal must not leave them waiting forever
       try {
-        const r = await fetch('/api/quote', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(d) });
+        const r = await fetch('/api/quote', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(d), signal: stop.signal });
         if (!r.ok) throw new Error();
-        form.reset(); say('Thanks. We have your request and will reply within one business day.');
-      } catch { say('Your request did not go through.', sms); }
+        const got = await r.json();
+        form.reset(); say(`Thanks. We have your request and will reply within one business day. Your reference is ${got.ref}.`);
+        if (got.counted) window.dispatchEvent(new CustomEvent('quote-saved', { detail: { ref: got.ref } })); // only after the server saved a new request
+      } catch { say('Your request did not go through. Your answers are still here, so you can try again.', sms); }
+      clearTimeout(late);
       send.disabled = false; send.textContent = label;
     });
   }
