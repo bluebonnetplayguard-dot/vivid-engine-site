@@ -237,7 +237,7 @@ const form = (preset, button) => `<form id="quote" action="/api/quote" method="p
 <label for="service">What do you need?<select id="service" name="service">${[['not-sure', 'Not sure yet'], ['consultation', 'An in-person consultation'], ['demo-preview', 'A demo preview build'], ...SERVICES.map(s => [s.slug, s.name])].map(([v, t]) => `<option value="${v}"${v === preset ? ' selected' : ''}>${e(t)}</option>`).join('')}</select></label>
 <label for="reach">Best way to reach you<select id="reach" name="reach"><option value="phone">Phone call</option><option value="text">Text</option><option value="email">Email</option></select></label>
 <label class="full" for="message">Tell us about it<textarea id="message" name="message" maxlength="2000"></textarea></label>
-<div class="hp" aria-hidden="true"><label for="website">Leave this empty<input id="website" name="website" tabindex="-1" autocomplete="off"></label></div>
+<div class="hp" aria-hidden="true"><label for="leave-empty">Leave this empty<input id="leave-empty" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
 <div class="full"><button class="btn" type="submit">${button}</button></div>
 <p class="said" role="status" aria-live="polite"></p>
 <p class="full">We use your details only to answer you. ${a('/privacy', 'Privacy policy')}</p>

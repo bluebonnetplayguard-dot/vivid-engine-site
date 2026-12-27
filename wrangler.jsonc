@@ -9,5 +9,8 @@
   "assets": { "directory": "./web/public", "binding": "ASSETS", "html_handling": "auto-trailing-slash", "not_found_handling": "404-page", "run_worker_first": ["/api/*"] },
   "observability": { "enabled": true },
   // Every quote request from the contact form is saved here (storage "vivid-engine-leads").
-  "kv_namespaces": [{ "binding": "LEADS", "id": "3b1bf8304f7f44d1bd0f59c68bcbbfa5" }]
+  "kv_namespaces": [{ "binding": "LEADS", "id": "3b1bf8304f7f44d1bd0f59c68bcbbfa5" }],
+  // It is also handed straight to the owner's inquiry server, which keeps its own copy and sends the alert.
+  "services": [{ "binding": "FORMS", "service": "site-intake", "entrypoint": "Forms" }],
+  "ratelimits": [{ "name": "PER_VISITOR", "namespace_id": "2004", "simple": { "limit": 8, "period": 60 } }]
 }
