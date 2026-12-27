@@ -140,7 +140,14 @@ for (const a of AREAS) Object.assign(a, AREA_FIX[a.slug], LOCAL[a.slug]);
 // Pricing rows for the public page. The domain lease row stays off the site (see DOMAIN_FAQ).
 const hide = x => x.id !== 'domain';
 export const PUBLIC_ADD_ONS = ADD_ONS.filter(hide);
-for (const p of PLANS) p.includes = p.includes.map(t => t === '1 domain included' ? 'Care of 1 custom domain' : t);
+for (const p of PLANS) p.includes = p.includes.map(t => t === '1 domain included' ? 'Care of 1 custom domain' : t === 'Everything in Starter' ? 'Everything in Business' : t);
+// $299 Starter website: the owner's own ad text, Dec 27, 2026. What it includes is a SUGGESTION the owner still has to confirm.
+// The $999 plan was also called Starter, so on this site it is shown as Business.
+PLANS[0].name = 'Business'; PLANS[0].tagline = 'A full site for businesses that need more than one page.';
+export const STARTER = { price: 299, path: '/starter-website',
+  includes: ['One page with your name, services, photos, hours and service area', 'Clean, professional, mobile-friendly design', 'Tap-to-call and text buttons', 'Contact form'],
+  extras: 'Domain registration, hosting and additional services are priced separately, and your written quote lists them.',
+  time: 'A simple site may be ready in one day once we have your words and photos.' };
 
 export const ABOUT = [
   'Vivid Engine Solutions is a locally owned web, video and advertising team based in Tomball, Texas. We work with small and mid-sized businesses from the Houston area through Beaumont and Lake Charles to Lafayette.',

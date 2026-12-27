@@ -20,7 +20,7 @@ export const NEW_AREAS = [
 export const LOCAL = {
   beaumont: {
     title: 'Website Designer in Beaumont, TX', h1: 'Website design in Beaumont, Texas',
-    description: 'Websites, apps, SEO and ads for Beaumont businesses. We drive over and plan it with you in person. Starter sites $999, free demo previews.',
+    description: 'Websites, apps, SEO and ads for Beaumont businesses. We drive over and plan it with you in person. Starter websites $299.',
     lead: 'We sit down with you at your business, plan the site together, and can build a free demo preview for you to try on your own phone.',
     h2: 'Built around how Beaumont buys',
     intro: [
@@ -35,15 +35,15 @@ export const LOCAL = {
     ] },
     faqs: [
       { q: 'Do you have an office in Beaumont?', a: 'No. We are based in Tomball, Texas, about 100 miles away, and we drive to Beaumont for meetings. You get a person at your table, not a call center.' },
-      { q: 'How much does a website cost for a Beaumont business?', a: 'Our Starter site is $999 one time for up to 5 pages, and Launch is $1,500 for up to 10. Monthly care is separate, from $49. You see the full price in writing before we start.' },
-      { q: 'Can you help my Google listing too?', a: 'Yes. Google Business Profile setup comes with a Starter site, and we match the name, phone, hours and services on both so they do not disagree.' },
+      { q: 'How much does a website cost for a Beaumont business?', a: 'A one-page Starter website is $299. Business is $999 for up to 5 pages, and Launch is $1,500 for up to 10. All are one-time prices. Domain registration and hosting are separate. Monthly care is separate, from $49. You see the full price in writing before we start.' },
+      { q: 'Can you help my Google listing too?', a: 'Yes. Google Business Profile setup comes with a Business site, and we match the name, phone, hours and services on both so they do not disagree.' },
       { q: 'Is there free help for new businesses in Beaumont?', a: 'Yes. The Small Business Development Center at Lamar University gives no-cost, confidential advice to businesses in Hardin, Jasper, Newton and northern Jefferson counties. It is a good first stop for a plan or a loan.' },
     ],
     sources: [FRED, LAMAR],
   },
   'port-arthur': {
     title: 'Website Design in Port Arthur & Mid-County, TX', h1: 'Website design for Port Arthur and Mid-County',
-    description: 'Websites, apps and local search help for Port Arthur, Nederland, Groves and Port Neches. In-person planning and clear one-time prices from $999.',
+    description: 'Websites, apps and local search help for Port Arthur, Nederland, Groves and Port Neches. In-person planning and clear one-time prices from $299.',
     lead: 'For Port Arthur, Nederland, Groves and Port Neches. We come to you, plan it at your counter or kitchen table, and put the price in writing.',
     h2: 'One area, four towns, two kinds of customer',
     intro: [
@@ -65,7 +65,7 @@ export const LOCAL = {
   },
   orange: {
     title: 'Website Design in Orange, Vidor & Bridge City, TX', h1: 'Website design for Orange County, Texas',
-    description: 'Websites, apps, SEO and ads for Orange, Vidor and Bridge City businesses, including those that work in Louisiana too. In-person planning, from $999.',
+    description: 'Websites, apps, SEO and ads for Orange, Vidor and Bridge City businesses, including those that work in Louisiana too. In-person planning, from $299.',
     lead: 'For Orange, Vidor, Bridge City and businesses that cross the Sabine every week. Planned in person, priced in writing.',
     h2: 'A border town needs a site that knows both sides',
     intro: [
@@ -81,13 +81,13 @@ export const LOCAL = {
     faqs: [
       { q: 'I work in Texas and Louisiana. Do I need two websites?', a: 'No. One site with a page for each state is easier to keep up and keeps your reviews and links in one place.' },
       { q: 'Do you meet in Vidor and Bridge City?', a: 'Yes. We meet at your business, your home office or a job site anywhere in Orange County.' },
-      { q: 'How long does a small site take?', a: 'Usually 2 to 4 weeks. The biggest factor is how fast photos, services and prices come together, so we gather most of that at the first meeting.' },
+      { q: 'How long does a small site take?', a: 'A simple one-page site may be ready in one day once we have your words and photos. Larger sites usually take 2 to 4 weeks. The biggest factor is how fast photos, services and prices come together, so we gather most of that at the first meeting.' },
     ],
     sources: [FREDO],
   },
   'lake-charles': {
     title: 'Website Design in Lake Charles, LA', h1: 'Website design in Lake Charles, Louisiana',
-    description: 'Web designer for Lake Charles businesses: websites, apps, SEO and ads, planned with you in person. Starter sites $999, free demo previews.',
+    description: 'Web designer for Lake Charles businesses: websites, apps, SEO and ads, planned with you in person. Starter websites $299.',
     lead: 'We drive over, sit down with you, and can build a free demo preview of your site before you commit to the full build.',
     h2: 'A lot of new businesses are opening here',
     intro: [
@@ -110,7 +110,7 @@ export const LOCAL = {
   },
   sulphur: {
     title: 'Website Design in Sulphur & Westlake, LA', h1: 'Website design for Sulphur and Westlake',
-    description: 'Websites, apps and Google help for Sulphur, Westlake, Carlyss and Vinton businesses. Local, in-person planning and written prices, from $999.',
+    description: 'Websites, apps and Google help for Sulphur, Westlake, Carlyss and Vinton businesses. Local, in-person planning and written prices, from $299.',
     lead: 'For Sulphur, Westlake, Carlyss and Vinton. A small team you can meet, with a price you can read before you say yes.',
     h2: 'Do not let the city across the bridge get your customers',
     intro: [
@@ -136,10 +136,10 @@ const COMPARE = 'You sit across from the person doing the work. You see the pric
 export const REGIONS = [
   { slug: 'southeast-texas', name: 'Southeast Texas', short: 'Beaumont, Port Arthur, Orange, Lumberton, Silsbee, Winnie and nearby towns.', state: 'TX',
     title: 'Website Design in Southeast Texas (SETX)', h1: 'Website design in Southeast Texas',
-    description: 'Websites, apps, SEO, ads and upkeep for Southeast Texas businesses from Winnie to Orange. Local, in person, with written prices from $999.',
+    description: 'Websites, apps, SEO, ads and upkeep for Southeast Texas businesses from Winnie to Orange. Local, in person, with written prices from $299.',
     lead: 'Websites, apps, local search and ads for businesses from Winnie to the Sabine. We are a small, locally owned team, not a giant corporation, and we plan every project in person.',
     counties: ['Jefferson County, Texas', 'Orange County, Texas', 'Hardin County, Texas', 'Chambers County, Texas'], towns: ['beaumont', 'port-arthur', 'orange', 'winnie'],
-    answer: { q: 'Who builds websites for small businesses in Southeast Texas?', a: `Vivid Engine Solutions builds custom websites and apps for small businesses in Beaumont, Port Arthur, Orange, Nederland, Vidor, Lumberton, Silsbee and Winnie. We are based in Tomball, Texas, and meet clients in person. Starter sites are $999 one time for up to 5 pages. Monthly care is $49 or $99.` },
+    answer: { q: 'Who builds websites for small businesses in Southeast Texas?', a: `Vivid Engine Solutions builds custom websites and apps for small businesses in Beaumont, Port Arthur, Orange, Nederland, Vidor, Lumberton, Silsbee and Winnie. We are based in Tomball, Texas, and meet clients in person. A one-page Starter website is $299, and a Business site with up to 5 pages is $999, both one time. Domain registration and hosting are separate. Monthly care is $49 or $99.` },
     parts: [
       ['Lumberton, Silsbee and Kountze', 'Hardin County customers often drive to Beaumont for things they could buy closer to home, because the closer business did not show up. A short site that names your town, your hours and what you stock can change that. We meet in Hardin County too.'],
       ['Registering the name first', 'In Texas, an LLC or corporation using another name files an assumed name certificate with the Secretary of State, for $25. A sole owner files with the county clerk. Do this before you print a sign or pick a web address.'],
@@ -152,10 +152,10 @@ export const REGIONS = [
     ], sources: [TXSOS] },
   { slug: 'southwest-louisiana', name: 'Southwest Louisiana', short: 'Lake Charles, Sulphur, Westlake, Moss Bluff, DeRidder, Jennings and nearby towns.', state: 'LA',
     title: 'Website Design in Southwest Louisiana (SWLA)', h1: 'Website design in Southwest Louisiana',
-    description: 'Websites, apps, SEO, ads and upkeep for Southwest Louisiana businesses from Vinton to Jennings. In-person planning and written prices from $999.',
+    description: 'Websites, apps, SEO, ads and upkeep for Southwest Louisiana businesses from Vinton to Jennings. In-person planning and written prices from $299.',
     lead: 'Websites, apps, local search and ads for businesses from Vinton to Jennings and north to DeRidder. A small team that comes to you, not a giant corporation.',
     counties: ['Calcasieu Parish, Louisiana', 'Cameron Parish, Louisiana', 'Beauregard Parish, Louisiana', 'Jefferson Davis Parish, Louisiana', 'Allen Parish, Louisiana'], towns: ['lake-charles', 'sulphur', 'lafayette'],
-    answer: { q: 'Who builds websites for small businesses in Southwest Louisiana?', a: `Vivid Engine Solutions builds custom websites and apps for small businesses in Lake Charles, Sulphur, Westlake, Moss Bluff, DeRidder and Jennings. We are based in Tomball, Texas, and drive over to meet clients in person. Starter sites are $999 one time for up to 5 pages. Monthly care is $49 or $99.` },
+    answer: { q: 'Who builds websites for small businesses in Southwest Louisiana?', a: `Vivid Engine Solutions builds custom websites and apps for small businesses in Lake Charles, Sulphur, Westlake, Moss Bluff, DeRidder and Jennings. We are based in Tomball, Texas, and drive over to meet clients in person. A one-page Starter website is $299, and a Business site with up to 5 pages is $999, both one time. Domain registration and hosting are separate. Monthly care is $49 or $99.` },
     parts: [
       ['DeRidder and Beauregard Parish', 'Beauregard had 122 new business filings in the second quarter of 2026, 28 more than a year earlier. With Fort Polk to the north, there are always people new to the area searching for the basics: a mechanic, a dentist, a place to eat. Clear hours and directions win those searches.'],
       ['Jennings and Jefferson Davis Parish', 'On I-10 between Lake Charles and Lafayette, a business can serve locals and travelers. We build for both: a quick answer for the driver, and the fuller story for people who live here.'],
@@ -172,9 +172,9 @@ export const GUIDES = [
   { slug: 'website-cost', name: 'What a small business website costs', short: 'Real prices, what changes them, and the monthly costs people forget.',
     title: 'What Does a Small Business Website Cost in SETX & SWLA?', h1: 'What does a small business website cost here?',
     description: 'Straight prices for small business websites in Southeast Texas and Southwest Louisiana: the build, the monthly costs, and what makes the price go up.',
-    lead: 'Short answer: with us, $999 one time for up to 5 pages or $1,500 for up to 10, plus $49 or $99 a month if you want us to look after it.',
+    lead: 'Short answer: with us, $299 one time for one page, $999 for up to 5 pages or $1,500 for up to 10, plus $49 or $99 a month if you want us to look after it.',
     parts: [
-      ['What you pay once', ['The build covers planning, design, writing the page titles, the contact form and launch. Our Starter site is $999 for up to 5 pages. Launch is $1,500 for up to 10 pages with a blog and gallery. Custom apps and client portals start at $3,500.', 'Extra pages are $150 each and copywriting is $99 a page, so a site with 7 pages and no blog can cost less as a Starter with two extra pages.']],
+      ['What you pay once', ['The build covers planning, design, writing the page titles, the contact form and launch. Our one-page Starter website is $299. Business is $999 for up to 5 pages. Launch is $1,500 for up to 10 pages with a blog and gallery. Custom apps and client portals start at $3,500.', 'Extra pages are $150 each and copywriting is $99 a page, so a site with 7 pages and no blog can cost less as a Business site with two extra pages.']],
       ['What you pay every month or year', ['Every website needs hosting, a web address, security updates and backups, whoever builds it. Ask any designer for the total per year, not only the build price. Our care plans are $49 and $99 a month and are optional.']],
       ['What makes the price go up', ['Online payments (from $499), booking with calendar sync ($299), a logo and brand kit ($299), and anything with logins. Rush delivery adds 25%.']],
       ['When you should build it yourself', ['If you need one page with your hours and a phone number, and you like doing this kind of thing, a do-it-yourself builder is fine. Hire someone when the site has to bring in calls, take money or be looked after while you work.']],
