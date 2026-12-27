@@ -28,7 +28,7 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
 .sample p{margin-right:auto}.sample button{background:none;border:0;padding:8px 0;text-decoration:underline;text-underline-offset:3px;min-height:40px}.sample a{font-weight:600;padding:8px 0}
 .bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:30px;background:var(--night);color:#fff;padding:10px clamp(20px,5vw,56px)}
 .name{font:700 1.75rem/1 BC,sans-serif;text-decoration:none;margin-right:auto;white-space:nowrap}.name i{font-style:normal;color:var(--blue)}
-.bar nav{display:flex;gap:26px}.bar nav a{white-space:nowrap;text-decoration:none;padding:10px 0}.bar nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.bar nav{display:flex;gap:26px;flex:none}.bar nav a{white-space:nowrap;text-decoration:none;padding:10px 0}.bar nav a:hover{text-decoration:underline;text-underline-offset:5px}
 .bar .go{min-height:44px;padding:6px 18px}
 
 /* the job site */
@@ -94,7 +94,7 @@ details p{padding:0 0 22px;max-width:60ch}
 footer{background:var(--night);color:var(--soft);padding:0 clamp(20px,5vw,56px) 110px;font-size:.9375rem}footer p{max-width:1068px;margin:0 auto;padding-top:24px;border-top:1px solid #4A3526}
 .note{display:none;background:#fff;border-left:0;padding:22px clamp(20px,5vw,56px);font-size:1.0625rem}.note b{display:block;color:var(--blue-d)}.notes .note{display:block}
 .stick{position:fixed;inset:auto 0 0;z-index:30;display:grid;grid-template-columns:1fr 2fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--night)}
-.stick>*{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:6px;font-weight:600;text-decoration:none;border:0}.stick button{background:#fff;color:var(--ink)}.stick a{background:var(--blue);color:#06161C}
+.stick>*{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:6px;font-weight:600;text-decoration:none;border:0}.stick #call{background:#fff;color:var(--ink)}.stick a{background:var(--blue);color:#06161C}
 .toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);z-index:40;width:max-content;max-width:calc(100vw - 32px);background:#fff;color:var(--ink);padding:14px 20px;border-radius:8px;box-shadow:0 8px 30px rgba(16,10,6,.35);font-weight:600}
 @media(min-width:760px){.stick{display:none}.toast{bottom:28px}footer{padding-bottom:40px}}
 @media(max-width:759px){.bar nav,.bar .go{display:none}.sample{gap:0 22px;justify-content:space-between}.sample p{width:100%}}

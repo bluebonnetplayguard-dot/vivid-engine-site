@@ -56,6 +56,9 @@
     form.addEventListener('submit', async e => {
       e.preventDefault();
       const d = Object.fromEntries(new FormData(form));
+      // The ad page asks two more things. They travel inside the message, so the server saves them without any change.
+      const more = [d.best_time && `Best time: ${d.best_time}.`, d.now_site && `Website now: ${d.now_site}`].filter(Boolean).join(' ');
+      delete d.best_time; delete d.now_site; if (more) d.message = `${d.message}\n${more}`.trim();
       try { d.source = sessionStorage.getItem('ve-source') || ''; } catch {}
       const okName = mark('name', d.name.trim() ? '' : 'Enter your name.');
       const okReach = mark('phone', d.phone.trim() || d.email.trim() ? '' : 'Enter a phone number or an email so we can reach you.');
@@ -76,6 +79,28 @@
       clearTimeout(late);
       send.disabled = false; send.textContent = label;
     });
+  }
+}
+// Ad page: show the package that fits, and carry the choice into the form.
+{
+  const picks = [...document.querySelectorAll('[name=stuck]')], fits = [...document.querySelectorAll('.fit')], service = document.getElementById('service');
+  const fit = id => fits.forEach(f => { f.hidden = f.dataset.fit !== id; });
+  picks.forEach(p => p.addEventListener('change', () => fit(p.value)));
+  if (picks.length) fit(picks.find(p => p.checked)?.value || picks[0].value);
+  document.addEventListener('click', e => { const w = e.target.closest('[data-want]'); if (w && service) service.value = w.dataset.want; });
+  const want = { '#rescue': 'website-rescue', '#launch': 'new-business-launch', '#professional': 'professional-website', '#complete': 'complete-digital-launch' }[location.hash]; // links from the price list
+  if (want && picks.length) { service.value = want; document.getElementById('quote-form').scrollIntoView(); }
+}
+// Facebook's counter. Off unless the build sets a number, and off for anyone whose browser asks not to be tracked.
+{
+  const id = document.body.dataset.pixel;
+  if (id && !navigator.globalPrivacyControl) {
+    const f = window.fbq = function () { f.callMethod ? f.callMethod(...arguments) : f.queue.push(arguments); };
+    f.push = f; f.loaded = true; f.version = '2.0'; f.queue = []; window._fbq = f;
+    const s = document.createElement('script'); s.async = true; s.src = 'https://connect.facebook.net/en_US/fbevents.js'; document.head.append(s);
+    f('set', 'autoConfig', false, id); f('init', id); f('track', 'PageView');
+    window.addEventListener('quote-saved', e => f('track', 'Lead', {}, { eventID: e.detail.ref })); // only after the server saved a new request
+    document.addEventListener('click', e => { if (e.target.closest('a[href^="tel:"],a[href^="sms:"]')) f('track', 'Contact'); });
   }
 }
 // Preview only: switch between the new and the current logo.

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gumbo &amp; Grade, a sample website by Vivid Engine</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A sample contractor website built by Vivid Engine. The business is made up. Walk the job site, regrade a yard and build a quote.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#100A06">
+<link rel="icon" href="gg/icon.svg" type="image/svg+xml">
+<link rel="preload" href="gg/bc700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="gg/demo.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="sample"><p><b>Sample website</b> for a made-up business.</p><button type="button" id="notes" aria-pressed="false">Show owner notes</button><a href="/launch#quote-form">Want a website like this?</a></div>
+<header class="bar"><a class="name" href="#main">Gumbo <i>&amp;</i> Grade</a><nav aria-label="Main"><a href="#walk">What we do</a><a href="#water">Drainage</a><a href="#ask">Questions</a></nav><a class="go" href="#quote">Build my quote</a></header>
+<main id="main">
+
+<section class="hero" id="walk" data-stop="all">
+<div class="stage" aria-hidden="true">
+<img class="scene" src="gg/scene-1440.webp" srcset="gg/scene-1440.webp 1440w, gg/scene-2880.webp 2880w" sizes="(max-width:760px) 230vw, 100vw" width="2880" height="1452" alt="" fetchpriority="high">
+<img class="close" data-for="storefront" data-src="gg/storefront.webp" alt=""><img class="close" data-for="remodel" data-src="gg/remodel.webp" alt=""><img class="close" data-for="slab" data-src="gg/slab.webp" alt=""><img class="close" data-for="drain" data-src="gg/drain.webp" alt=""><img class="close" data-for="dig" data-src="gg/dig.webp" alt="">
+</div>
+<div class="say" aria-live="polite">
+<div class="panel" data-panel="all"><h1>We move dirt so water moves on.</h1><p>Dirt work, drainage, concrete and remodels for homes and small businesses on Gulf Coast clay.</p><div class="acts"><a class="go" href="#quote">Build my quote</a><button class="quiet" type="button" data-go="dig">Walk the job site</button></div></div>
+<div class="panel" data-panel="dig" hidden><h2>Digging and grading</h2><p>Trenches, pads and yards cut to a slope you can measure. We call in the utility locate before a bucket touches the ground.</p><ul><li>Yard grading and swales</li><li>House and shed pads</li><li>Dirt hauled in or out</li></ul><div class="acts"><button class="go" type="button" data-add="dig">Add to my quote</button><button class="quiet" type="button" data-go="drain">Next: the drain</button></div></div>
+<div class="panel" data-panel="drain" hidden><h2>French drains</h2><p>Perforated pipe in clean gravel, wrapped in fabric so clay can’t choke it, run to somewhere the water is allowed to go.</p><ul><li>Along the slab or fence line</li><li>Downspouts tied in</li><li>Cleanouts you can reach</li></ul><div class="acts"><button class="go" type="button" data-add="drain">Add to my quote</button><button class="quiet" type="button" data-go="slab">Next: the slab</button></div></div>
+<div class="panel" data-panel="slab" hidden><h2>Driveways and slabs</h2><p>Formed, tied and poured on ground that has been packed first. You walk the forms with us before the truck comes.</p><ul><li>Driveways and walks</li><li>Patio and shop slabs</li><li>Old concrete broken out</li></ul><div class="acts"><button class="go" type="button" data-add="slab">Add to my quote</button><button class="quiet" type="button" data-go="remodel">Next: the remodel</button></div></div>
+<div class="panel" data-panel="remodel" hidden><h2>Remodels</h2><p>Kitchens, living rooms and walls that need to move. One crew from the open wall to the last coat of paint.</p><ul><li>Kitchen and living space</li><li>Drywall and paint</li><li>Doors and windows</li></ul><div class="acts"><button class="go" type="button" data-add="remodel">Add to my quote</button><button class="quiet" type="button" data-go="storefront">Next: the storefront</button></div></div>
+<div class="panel" data-panel="storefront" hidden><h2>Small storefronts</h2><p>Walks, ramps, bollards and entry repairs, done around your opening hours.</p><ul><li>Entry walks and ramps</li><li>Bollards and wheel stops</li><li>Night and weekend work</li></ul><div class="acts"><button class="go" type="button" data-add="storefront">Add to my quote</button><button class="quiet" type="button" data-go="all">See the whole site</button></div></div>
+</div>
+<div class="stops" role="group" aria-label="Parts of the job site"><button type="button" data-go="all" aria-pressed="true">Whole site</button><button type="button" data-go="dig" aria-pressed="false">The dig</button><button type="button" data-go="drain" aria-pressed="false">The drain</button><button type="button" data-go="slab" aria-pressed="false">The slab</button><button type="button" data-go="remodel" aria-pressed="false">The remodel</button><button type="button" data-go="storefront" aria-pressed="false">The storefront</button></div>
+</section>
+<p class="note"><b>Owner note</b>One picture shows every service. A visitor sees what you do without reading a list, and each stop adds that work to their quote.</p>
+
+<section class="water" id="water">
+<div class="in">
+<h2>Drag the grade and watch the water.</h2>
+<p class="lead">Most wet yards here have a low spot by the house and clay that won’t drink. Moving a few inches of dirt changes where the rain ends up.</p>
+<div class="yard"><svg viewBox="90 16 910 364" role="img" aria-labelledby="yt"><title id="yt">Side view of a yard between a house and a ditch. As the grade changes, rainwater moves from the house to the ditch.</title>
+<rect width="1000" height="400" fill="#C9D3D2"/>
+<g class="rain" stroke="#5F8EA0" stroke-width="2" stroke-linecap="round"></g>
+<path d="M0 118L150 34 306 118V126H0Z" fill="#3A2A20"/><path d="M14 126H290V262H14Z" fill="#8C4F2E"/><path d="M60 160h64v56H60zM176 152h54v110h-54z" fill="#F3C878"/><path d="M92 160v56M60 188h64" stroke="#8C4F2E" stroke-width="5"/>
+<path id="wet" fill="#3C86A0"/><path id="dirt" fill="#6B4126"/><path id="turf" fill="none" stroke="#5E7A3A" stroke-width="9" stroke-linejoin="round"/>
+<path d="M0 250H300V400H0Z" fill="#A9A49A"/>
+</svg></div>
+<div class="drag"><label for="grade">Grade</label><input id="grade" type="range" min="0" max="100" value="0" aria-describedby="where"><p id="where" role="status"></p></div>
+<p class="small">A drawing, not a survey. Your yard gets measured before anyone quotes it.</p>
+</div>
+</section>
+<p class="note"><b>Owner note</b>Explain your work once, here, in a way people remember. This drawing is yours to swap for whatever you answer on the phone ten times a week.</p>
+
+<section class="quote" id="quote">
+<div class="in two">
+<div><h2>Build my quote</h2><p class="lead">Five short steps. You end up with a message that tells us what we need to know.</p>
+<div class="phone" hidden><p class="from">New request</p><p class="msg"></p><p class="small">On a real site this lands on the owner’s phone. Here it goes nowhere.</p></div></div>
+<form id="builder" novalidate>
+<div class="track" role="progressbar" aria-label="Quote progress" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1"><span></span></div>
+<fieldset data-step><legend>What needs doing?</legend><p class="hint">Pick as many as you like.</p><div class="picks">
+<label><input type="checkbox" name="work" value="dig" data-say="digging or grading">Digging and grading</label><label><input type="checkbox" name="work" value="drain" data-say="a French drain">A French drain</label><label><input type="checkbox" name="work" value="slab" data-say="a driveway or slab">A driveway or slab</label><label><input type="checkbox" name="work" value="remodel" data-say="a remodel">A remodel</label><label><input type="checkbox" name="work" value="storefront" data-say="storefront work">Storefront work</label></div></fieldset>
+<fieldset data-step hidden><legend>How big is it?</legend><p class="hint">A guess is fine.</p><div class="picks">
+<label><input type="radio" name="size" value="one corner or one room">One corner or one room</label><label><input type="radio" name="size" value="one side of the house">One side of the house</label><label><input type="radio" name="size" value="the whole yard or house">The whole yard or house</label><label><input type="radio" name="size" value="an acre or more">An acre or more</label></div></fieldset>
+<fieldset data-step hidden><legend>When do you want it done?</legend><div class="picks">
+<label><input type="radio" name="when" value="as soon as you can">As soon as you can</label><label><input type="radio" name="when" value="in the next month or two">In the next month or two</label><label><input type="radio" name="when" value="later, I am planning">Later, I’m planning</label></div></fieldset>
+<fieldset data-step hidden><legend>Where is the job?</legend><label class="line" for="zip">ZIP code<input id="zip" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5"></label><p class="area" role="status"></p></fieldset>
+<fieldset data-step hidden><legend>Who should we ask for?</legend><label class="line" for="who">Your name<input id="who" name="who" autocomplete="off" maxlength="60"></label><label class="line" for="more">Anything else we should know?<textarea id="more" name="more" rows="3" maxlength="300"></textarea></label></fieldset>
+<p class="err" role="alert"></p>
+<div class="acts"><button class="quiet back" type="button" hidden>Back</button><button class="go next" type="submit">Next</button></div>
+</form>
+</div>
+</section>
+<p class="note"><b>Owner note</b>You get the job, the size, the timing and the ZIP before you call back. Fewer dead ends, and people can do it at 10 at night.</p>
+
+<section class="ask" id="ask"><div class="in two"><h2>Questions people ask</h2><div>
+<details><summary>Do you come out before you quote?</summary><p>Yes. We look at the ground, shoot a few heights and find out where the water can legally go. Then you get a price in writing.</p></details>
+<details><summary>What if it rains?</summary><p>We don’t trench or pour in standing water. You hear from us the evening before if the day moves.</p></details>
+<details><summary>Will you wreck my lawn?</summary><p>Equipment leaves tracks in soft ground. We lay mats where we can, put the topsoil back on top and rake it out before we go.</p></details>
+<details><summary>Can I see reviews?</summary><p>This business is made up, so it has none. On your site, your own Google reviews go here.</p></details>
+</div></div></section>
+
+<section class="end"><div class="in"><h2>Like how this feels?</h2><p>We build sites like this for businesses around Tomball, across Greater Houston and along the Gulf Coast. Yours starts with your work, your photos and your way of talking.</p><div class="acts"><a class="go" href="/launch#quote-form">Get a website like this</a><a class="quiet" href="/">About Vivid Engine</a></div></div></section>
+</main>
+<footer><p>Gumbo &amp; Grade is a made-up business. The words, prices and services on this page are examples, and the pictures are illustrations. Website by Vivid Engine Solutions.</p></footer>
+<div class="stick"><button type="button" id="call">Call</button><a href="#quote">Build my quote</a></div>
+<p class="toast" role="status" aria-live="polite" hidden></p>
+<script src="gg/demo.js"></script>
+</body>
+</html>

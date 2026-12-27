@@ -4,7 +4,18 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const cfg = f => new URL('../../site/src/' + f, import.meta.url);
 export const { BUSINESS } = await import(cfg('config/business.ts'));
 export const { AREAS } = await import(cfg('config/areas.ts'));
-export const { PLANS, ADD_ONS } = await import(cfg('config/pricing.js'));
+export const { ADD_ONS } = await import(cfg('config/pricing.js'));
+// The owner's price list, approved Dec 27, 2026 ("Use these prices"). This is the only place the site's package prices are written.
+// They replace Starter $999, Launch $1,500 and Basic Care $49. The old app's config/pricing.js still holds the old amounts and is not used here.
+export const PACKAGES = [
+  { id: 'rescue', name: 'Website Rescue', price: 199, tagline: 'For a site you started, or one that broke.', includes: ['Up to 5 fixes on one website', 'Forms, buttons, phone layout, domain or email', 'Up to 2 hours of work'], limit: 'Fixes only, no redesign. Choose a new site within 30 days and the $199 comes off its price.' },
+  { id: 'launch', name: 'New Business Launch', price: 499, best: true, tagline: 'For a new business that needs to look open.', includes: ['Up to 3 pages, made for phones', 'Inquiry form and tap-to-call', 'Custom domain connected', 'One business mailbox set up'], limit: 'Includes 1 round of changes.' },
+  { id: 'professional', name: 'Professional Website', price: 995, tagline: 'For a business people compare with others.', includes: ['Up to 5 pages, with the words written for you', 'Set up for local search', 'Visitor counts you can read', 'Everything in New Business Launch'], limit: 'Includes 2 rounds of changes.' },
+  { id: 'complete', name: 'Complete Digital Launch', price: 1495, tagline: 'For a business that books and follows up.', includes: ['Up to 8 pages', 'Online booking', 'Inquiry tracking', 'One connection to your customer list', 'Everything in Professional'], limit: 'Includes 2 rounds of changes.' },
+];
+export const CARE = { id: 'care', name: 'Website Care', price: 99, billing: 'monthly', tagline: 'We look after the site so you can work.', includes: ['Hosting and SSL certificate', 'Security updates and daily backups', 'Uptime monitoring', 'Up to 1 hour of edits each month'], limit: 'Month to month.' };
+export const APP_PLAN = { id: 'full', name: 'Custom app or portal', price: 3500, startingFrom: true, tagline: 'Built around how you work, quoted after we sit down.', includes: ['Custom web or Google Play app', 'Client portal and secure logins'], limit: 'The final price depends on the written scope.' };
+export const EXTRA_COSTS = 'Your domain name, your mailbox subscription and any paid apps are billed at cost. Your written quote lists them before you say yes.';
 const { SERVICES: RAW } = await import(cfg('config/services.ts'));
 const { default: APP } = await import(cfg('data/regional/appDevelopment.js'));
 
@@ -25,7 +36,15 @@ export const usd = n => '$' + n.toLocaleString('en-US');
 // The owner asked (Dec 26, 2026) to keep the domain lease plan and its price off the public site. Who holds a domain must still be
 // clear to a customer before they sign, so the public answer points to the written agreement. Do not remove that sentence.
 export const DOMAIN_FAQ = { q: 'Who is the domain registered to?', a: 'It depends on the plan you choose, and your written agreement says so before you sign: who the domain is registered to, what it costs, and what happens to it if you leave. Already own a domain? Keep it, and we will connect it.' };
-export const FAQS = [...RAWFAQ.slice(0, 9).map(f => ({ q: f.q, a: f.a.replace('Yes — that’s the point. One vendor', 'Yes. One vendor').replace('adds one domain,', 'adds care of one custom domain,').replace('backups, a domain,', 'backups, care of one custom domain,').replace('Starter is $999 one-time for up to 5 pages.', 'A one-page Starter website is $299 one-time. Business is $999 for up to 5 pages.').replace('A typical small business site launches in 2 to 4 weeks.', 'A simple one-page site may be ready in one day once we have your words and photos. A typical larger site launches in 2 to 4 weeks.') })),
+export const FAQS = [
+  { q: 'How much does a website cost?', a: 'A New Business Launch site with up to 3 pages is $499 one time. Professional is $995 for up to 5 pages and Complete is $1,495 for up to 8 with booking. If you only need a site fixed, Website Rescue is $199. Website Care is optional at $99 a month. Custom apps start at $3,500.' },
+  { q: 'How long does it take to build my website?', a: 'It depends on the pages and on how quickly we get your words, photos and logo. Your written quote gives a date for your site.' },
+  RAWFAQ[2], RAWFAQ[3],
+  { q: 'What does Website Care include?', a: 'Website Care is $99 a month. It covers hosting, SSL, security updates, daily backups, uptime monitoring and up to one hour of edits each month.' },
+  RAWFAQ[5],
+  { q: 'What if I already started on Wix, Squarespace or GoDaddy?', a: 'Bring it. We can fix what is stuck for $199, or build a new site using your words and photos. Choose a new site within 30 days and the $199 comes off its price. Some builders do not let a design move, and we tell you that before you decide.' },
+  { q: 'Is there a long-term contract?', a: 'No. Website and app builds are one-time payments, and Website Care runs month to month. Your signed agreement covers how to cancel.' },
+  { q: RAWFAQ[8].q, a: RAWFAQ[8].a.replace('Yes — that’s the point. One vendor', 'Yes. One vendor') },
   DOMAIN_FAQ,
   { q: 'Do you really meet in person?', a: 'Yes. We come to your business anywhere from Greater Houston through Southeast Texas to Southwest Louisiana. The first consultation is free, in person or by phone.' },
   { q: 'What is a demo preview build?', a: 'After we meet, we can build a working preview of your site on a private link. You open it on your own phone before you approve the full build. The demo preview is free. We agree at the consultation what it covers.' },
@@ -100,15 +119,15 @@ export const SERVICES = [
       { q: 'Can you add drone footage?', a: 'Yes. We can plan a drone shoot for the same day where the location allows it, and cut the two together.' },
       { q: 'Where can I use the videos?', a: 'On your website, your Google listing, social channels and in ads. We size the cuts for each one.' },
     ], related: ['drone-video', 'custom-ads', 'website-design'] }),
-  pick('website-maintenance', { title: 'Small Business Website Maintenance Plans', h1: 'Website care, from light upkeep to full monitoring', short: 'Light monthly upkeep to full monitoring, edits and reports.',
-    description: 'Small business website maintenance, from light monthly upkeep at $49 to full care at $99 with monitoring, edits, a report and priority support.',
+  pick('website-maintenance', { title: 'Small Business Website Maintenance Plans', h1: 'Website care and monitoring for one monthly price', short: 'Hosting, security, backups, monitoring and small edits.',
+    description: 'Small business website maintenance for $99 a month: hosting, security updates, daily backups, uptime monitoring and up to an hour of edits.',
     intro: ['Hosting, security, updates, backups and monitoring for your business website, so you can run your business instead of watching your site.'],
     points: [
       { title: 'Updates and security', text: 'We keep the website software current and apply security updates.' },
       { title: 'Backups and monitoring', text: 'Daily backups and uptime monitoring, with a person looking at anything that needs attention.' },
-      { title: 'Edits and support', text: 'Turnkey Care includes up to one hour of edits each month for hours, photos, services and offers.' },
+      { title: 'Edits and support', text: 'Website Care includes up to one hour of edits each month for hours, photos, services and offers.' },
     ],
-    priceNote: 'Basic Care is $49 a month. Turnkey Care is $99 a month.', faqs: [FAQS[4], FAQS[6], FAQS[7]], related: ['website-design', 'custom-domains', 'local-seo'] }),
+    priceNote: 'Website Care is $99 a month, month to month.', faqs: [FAQS[4], FAQS[5], FAQS[7]], related: ['website-design', 'custom-domains', 'local-seo'] }),
   pick('business-solutions', { faqs: [
       { q: 'Do I have to use Square?', a: 'Our point of sale work is built on Square, so card payments run through your own Square account.' },
       { q: 'What does it cost?', a: 'Custom POS starts at $1,500 and a custom CRM at $2,500. You get a written quote based on what you need.' },
@@ -140,15 +159,7 @@ for (const a of AREAS) Object.assign(a, AREA_FIX[a.slug], LOCAL[a.slug]);
 // Pricing rows for the public page. The domain lease row stays off the site (see DOMAIN_FAQ).
 const hide = x => x.id !== 'domain';
 export const PUBLIC_ADD_ONS = ADD_ONS.filter(hide);
-for (const p of PLANS) p.includes = p.includes.map(t => t === '1 domain included' ? 'Care of 1 custom domain' : t === 'Everything in Starter' ? 'Everything in Business' : t);
-// $299 Starter website: the owner's own ad text, Dec 27, 2026. What it includes is a SUGGESTION the owner still has to confirm.
-// The $999 plan was also called Starter, so on this site it is shown as Business.
-PLANS[0].name = 'Business'; PLANS[0].tagline = 'A full site for businesses that need more than one page.';
-for (const x of SERVICES) for (const k of ['priceNote', 'description']) if (x[k]) x[k] = x[k].replace('Starter sites from $999, Launch sites $1,500.', 'Starter website $299. Business sites $999, Launch sites $1,500.').replace('Sites from $999', 'Sites from $299');
-export const STARTER = { price: 299, path: '/starter-website',
-  includes: ['One page with your name, services, photos, hours and service area', 'Clean, professional, mobile-friendly design', 'Tap-to-call and text buttons', 'Contact form'],
-  extras: 'Domain registration, hosting and additional services are priced separately, and your written quote lists them.',
-  time: 'A simple site may be ready in one day once we have your words and photos.' };
+for (const x of PUBLIC_ADD_ONS) { if (x.id === 'ai-chat') x.detail = 'Answers common questions on your site.'; if (x.id === 'copy') x.detail = 'Priced per page. Included in Professional and Complete.'; if (x.id === 'booking') x.detail = 'Online appointments synced to your calendar. Included in Complete.'; }
 
 export const ABOUT = [
   'Vivid Engine Solutions is a locally owned web, video and advertising team based in Tomball, Texas. We work with small and mid-sized businesses from the Houston area through Beaumont and Lake Charles to Lafayette.',
