@@ -25,7 +25,7 @@ export const usd = n => '$' + n.toLocaleString('en-US');
 // The owner asked (Dec 26, 2026) to keep the domain lease plan and its price off the public site. Who holds a domain must still be
 // clear to a customer before they sign, so the public answer points to the written agreement. Do not remove that sentence.
 export const DOMAIN_FAQ = { q: 'Who is the domain registered to?', a: 'It depends on the plan you choose, and your written agreement says so before you sign: who the domain is registered to, what it costs, and what happens to it if you leave. Already own a domain? Keep it, and we will connect it.' };
-export const FAQS = [...RAWFAQ.slice(0, 9).map(f => ({ q: f.q, a: f.a.replace('Yes — that’s the point. One vendor', 'Yes. One vendor').replace('adds one domain,', 'adds care of one custom domain,').replace('backups, a domain,', 'backups, care of one custom domain,') })),
+export const FAQS = [...RAWFAQ.slice(0, 9).map(f => ({ q: f.q, a: f.a.replace('Yes — that’s the point. One vendor', 'Yes. One vendor').replace('adds one domain,', 'adds care of one custom domain,').replace('backups, a domain,', 'backups, care of one custom domain,').replace('Starter is $999 one-time for up to 5 pages.', 'A one-page Starter website is $299 one-time. Business is $999 for up to 5 pages.').replace('A typical small business site launches in 2 to 4 weeks.', 'A simple one-page site may be ready in one day once we have your words and photos. A typical larger site launches in 2 to 4 weeks.') })),
   DOMAIN_FAQ,
   { q: 'Do you really meet in person?', a: 'Yes. We come to your business anywhere from Greater Houston through Southeast Texas to Southwest Louisiana. The first consultation is free, in person or by phone.' },
   { q: 'What is a demo preview build?', a: 'After we meet, we can build a working preview of your site on a private link. You open it on your own phone before you approve the full build. The demo preview is free. We agree at the consultation what it covers.' },
@@ -42,7 +42,7 @@ export const SERVICES = [
       { title: 'Design and build', text: 'You see it on your own phone as we go and tell us what to change.' },
       { title: 'Launch', text: 'We connect your domain and go live. Monthly care is separate and up to you.' },
     ],
-    faqs: [RAWFAQ[1], RAWFAQ[3], RAWFAQ[5], RAWFAQ[7]] }),
+    faqs: [FAQS[1], FAQS[3], FAQS[5], FAQS[7]] }),
   pick('custom-app-development', { title: 'Custom App Development', h1: 'Custom app development', description: APP.description.replace('SETX & SWLA', 'SE Texas and SW Louisiana'),
     intro: ['Apps built around how your business runs: customer apps, booking, point of sale, client portals and staff tools. Planned with you in person and maintained by the same local team.'],
     points: APP.sections[0].cards.map(c => ({ title: c.title.replace('&', 'and'), text: c.paragraphs[0] })),
@@ -144,6 +144,7 @@ for (const p of PLANS) p.includes = p.includes.map(t => t === '1 domain included
 // $299 Starter website: the owner's own ad text, Dec 27, 2026. What it includes is a SUGGESTION the owner still has to confirm.
 // The $999 plan was also called Starter, so on this site it is shown as Business.
 PLANS[0].name = 'Business'; PLANS[0].tagline = 'A full site for businesses that need more than one page.';
+for (const x of SERVICES) for (const k of ['priceNote', 'description']) if (x[k]) x[k] = x[k].replace('Starter sites from $999, Launch sites $1,500.', 'Starter website $299. Business sites $999, Launch sites $1,500.').replace('Sites from $999', 'Sites from $299');
 export const STARTER = { price: 299, path: '/starter-website',
   includes: ['One page with your name, services, photos, hours and service area', 'Clean, professional, mobile-friendly design', 'Tap-to-call and text buttons', 'Contact form'],
   extras: 'Domain registration, hosting and additional services are priced separately, and your written quote lists them.',
