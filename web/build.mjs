@@ -128,7 +128,7 @@ const main3 = [
 ];
 const LOCAL3 = () => [
   { title: 'We meet you in person', text: 'At your shop, office or job site. You talk to the people who do the work, and the first consultation is free.' },
-  { title: 'See a demo preview', text: 'We can build a working preview on a private link, so you see it on your own phone before you approve the full build.' },
+  { title: 'See a free demo preview', text: 'We can build a working preview on a private link, so you see it on your own phone before you approve the full build.' },
   { title: 'Your own custom domain', text: 'A web address and email that match your business name, set up for you, so you look established from day one.' },
   { title: 'Care that fits', text: 'From light monthly upkeep to full monitoring with edits and a report. You choose, and you can change it.' },
 ];
@@ -144,7 +144,7 @@ const business = {
 };
 page({ path: '/', title: 'Website Design & Apps in SE Texas & SW Louisiana | Vivid Engine', desc: 'Custom websites, apps, SEO and ads for local businesses in Southeast Texas and Southwest Louisiana. In-person consultations. Sites from $999.', ld: [business], body: () => `
 <section class="hero"><div class="wrap">
-<div class="say"><h1>Give your business a professional look, with a custom domain.</h1><p class="lead">Websites, apps and ads for Southeast Texas and Southwest Louisiana, planned with you in person. We are a local team, not a giant corporation.</p><div class="row">${meet()}${a('/demo-preview', 'Ask for a demo preview', 'btn line')}</div></div>
+<div class="say"><h1>Give your business a professional look, with a custom domain.</h1><p class="lead">Websites, apps and ads for Southeast Texas and Southwest Louisiana, planned with you in person. We are a local team, not a giant corporation.</p><div class="row">${meet()}${a('/demo-preview', 'Ask for a free demo preview', 'btn line')}</div></div>
 <div class="town">${img('town.webp', 'Illustration of a Gulf Coast town from above: a café, a small marina, a road and pink spoonbills flying over blue water', 1200, 1200, false)}${drone}
 <div role="tablist" aria-label="Pick a place in town">${EG.map((g, i) => `<button class="pin" type="button" role="tab" id="t-${g.id}" aria-controls="p-${g.id}" aria-selected="${!i}" tabindex="${i ? -1 : 0}" data-dx="${g.dx}" data-dy="${g.dy}" style="left:${g.x}%;top:${g.y}%">${g.pin}</button>`).join('')}</div></div>
 <div class="eg">${EG.map((g, i) => `<div role="tabpanel" id="p-${g.id}" aria-labelledby="t-${g.id}"${i ? ' hidden' : ''}>${g.mock}<div><h2>${g.h}</h2><p>${g.p}</p>${a(svc(g.slug).path, g.link)}<p class="note">Made-up business, to show the idea.</p></div></div>`).join('')}</div>
@@ -198,7 +198,7 @@ ${REGIONS.map((g, i) => `<section class="sec"${i ? ' style="padding-top:0"' : ''
 for (const g of REGIONS) page({ path: '/areas/' + g.slug, title: g.title, crumbName: g.name, desc: g.description, crumbs: [['/areas', 'Areas']],
   ld: [localLd(`Website design in ${g.name}`, '/areas/' + g.slug, g.counties.map(name => ({ '@type': 'AdministrativeArea', name }))), faqLd([g.answer, ...g.faqs])],
   body: () => `
-${head([['/areas', 'Areas']], g.h1, g.lead, `<div class="row">${meet()}${a('/demo-preview', 'Ask for a demo preview', 'btn line')}</div>`)}
+${head([['/areas', 'Areas']], g.h1, g.lead, `<div class="row">${meet()}${a('/demo-preview', 'Ask for a free demo preview', 'btn line')}</div>`)}
 <section class="sec"><div class="wrap split"><h2>${e(g.answer.q)}</h2><p class="lead">${e(g.answer.a)}</p></div></section>
 <section class="sec" style="padding-top:0"><div class="wrap split"><h2>Towns with their own page</h2>${areaLinks(g.towns.map(t => AREAS.find(x => x.slug === t)))}</div></section>
 <section class="skyb sec"><div class="wrap"><h2>Good to know around here</h2>${pts(g.parts.map(([title, text]) => ({ title, text })))}</div></section>
@@ -209,7 +209,7 @@ ${facts(g.sources)}${close(`Let’s sit down and talk about your business.`)}` }
 for (const x of AREAS) { const L = LOCAL[x.slug], g = REGIONS.find(r => r.name === x.region); page({ path: '/areas/' + x.slug, title: x.title, crumbName: `${x.city}, ${x.state}`, desc: x.description, crumbs: [['/areas', 'Areas'], ...(g ? [['/areas/' + g.slug, g.name]] : [])],
   ld: [localLd(`Website design in ${x.city}, ${x.state}`, '/areas/' + x.slug, { '@type': 'City', name: `${x.city}, ${tx(x.state)}` }), ...(L ? [faqLd(L.faqs)] : [])],
   body: () => `
-${head([['/areas', 'Areas'], ...(g ? [['/areas/' + g.slug, g.name]] : [])], L ? x.h1 : `${x.city}, ${x.state}`, L ? x.lead : 'Websites, apps, drone video and ads for local businesses.', `<div class="row">${meet()}${L ? a('/demo-preview', 'Ask for a demo preview', 'btn line') : ''}</div>`)}
+${head([['/areas', 'Areas'], ...(g ? [['/areas/' + g.slug, g.name]] : [])], L ? x.h1 : `${x.city}, ${x.state}`, L ? x.lead : 'Websites, apps, drone video and ads for local businesses.', `<div class="row">${meet()}${L ? a('/demo-preview', 'Ask for a free demo preview', 'btn line') : ''}</div>`)}
 <section class="sec"><div class="wrap split"><h2>${e(x.h2)}</h2><div>${x.intro.map((t, i) => `<p${i ? ' style="margin-top:18px"' : ' class="lead"'}>${e(t)}</p>`).join('')}</div></div></section>
 ${L ? `<section class="skyb sec"><div class="wrap"><h2>${e(L.plan.h)}</h2>${pts(L.plan.items)}</div></section>
 <section class="sec"><div class="wrap split"><h2>What we can do for you here</h2>${listLinks(['website-design', 'custom-app-development', 'local-seo', 'ad-management', 'website-maintenance'].map(svc))}</div></section>
@@ -236,18 +236,18 @@ const form = (preset, button) => `<form id="quote" action="/api/quote" method="p
 const consult = [FAQS[10], FAQS[11],
   { q: 'What should I bring?', a: 'Nothing special. If you have them: your logo, a few photos, your prices, and the names of two websites you like.' },
   { q: 'What happens after we meet?', a: 'You get a written quote with the pages, features and price. No work starts, and nothing is charged, before you approve it.' }, FAQS[9]];
-page({ path: '/consultation', title: 'Free In-Person Website Consultation', desc: 'Meet with a local web team at your business in Southeast Texas or Southwest Louisiana. Free first consultation, written quote, demo previews available.', ld: [faqLd(consult)], body: () => `
+page({ path: '/consultation', title: 'Free In-Person Website Consultation', desc: 'Meet with a local web team at your business in Southeast Texas or Southwest Louisiana. Free first consultation, free demo previews, written quote.', ld: [faqLd(consult)], body: () => `
 ${head([], 'Sit down with a local web team', 'Tell us about your business in person or by phone. The first consultation is free, and you get a price in writing. We are a local team, not a giant corporation.', `<div class="row"><a class="btn" href="${TEL}">Call ${PHONE}</a><a class="btn line" href="${SMS}">Text us</a></div>`)}
 <section class="sec"><div class="wrap split wide"><div><h2 style="margin-bottom:28px">Pick a way to start</h2>${form('consultation', 'Ask for my consultation')}</div>
-<div><h2 style="font-size:1.6rem">What you can ask for</h2>${ticks(['A website on your own custom domain, from $999', 'An app, from $1,500', 'A demo preview build you open on your phone', 'Local SEO and visibility in AI answers', 'Google, Facebook and other ad campaigns, run for you', 'Upkeep, from light monthly care to full monitoring'])}</div></div></section>
+<div><h2 style="font-size:1.6rem">What you can ask for</h2>${ticks(['A website on your own custom domain, from $999', 'An app, from $1,500', 'A free demo preview you open on your phone', 'Local SEO and visibility in AI answers', 'Google, Facebook and other ad campaigns, run for you', 'Upkeep, from light monthly care to full monitoring'])}</div></div></section>
 <section class="skyb sec"><div class="wrap"><h2>How it goes</h2>${steps([{ title: 'We come to you', text: 'Your shop, office, job site or kitchen table, anywhere from Greater Houston to Southwest Louisiana.' }, { title: 'You get it in writing', text: 'Pages, features and price. You decide in your own time.' }, { title: 'See a demo preview', text: 'If you want one, we build a working preview on a private link so you can try it first.' }, { title: 'We build and look after it', text: 'You approve it on your phone, we launch, and we can keep caring for it.' }])}</div></section>
 <section class="sec"><div class="wrap split"><h2>Good to know</h2>${faq(consult)}</div></section>` });
 const demo = [FAQS[11],
   { q: 'Will the public see my demo?', a: 'No. It sits on a private link and is hidden from search engines. It goes public only if you approve the full build.' },
   { q: 'Can I change things after I see it?', a: 'Yes, that is the point. Tell us what is wrong and what you like, and we use it to write the final plan and quote.' },
   { q: 'Can you make a demo of an app?', a: 'Yes. For apps we can show a clickable version of the main screens, so you can test the idea before paying to build all of it.' }];
-page({ path: '/demo-preview', title: 'Demo Preview Builds: See Your Website First', desc: 'See your website or app idea working on your own phone before you approve the full build. Demo preview builds for SETX and SWLA businesses.', ld: [faqLd(demo)], body: () => `
-${head([], 'See it on your phone before you say yes', 'It is hard to picture a website from a quote. So after we meet, we can build a demo preview: a working first version with your name, your services and your photos, on a private link.', `<div class="row">${a('/contact#demo-preview', 'Ask for a demo preview', 'btn')}<a class="btn line" href="${SMS}">Text us</a></div>`)}
+page({ path: '/demo-preview', title: 'Demo Preview Builds: See Your Website First', desc: 'See your website or app idea working on your own phone before you approve the full build. Free demo previews for SETX and SWLA businesses.', ld: [faqLd(demo)], body: () => `
+${head([], 'See it on your phone before you say yes', 'It is hard to picture a website from a quote. So after we meet, we can build a free demo preview: a working first version with your name, your services and your photos, on a private link.', `<div class="row">${a('/contact#demo-preview', 'Ask for a free demo preview', 'btn')}<a class="btn line" href="${SMS}">Text us</a></div>`)}
 <section class="sec"><div class="wrap"><h2>What a demo shows you</h2>${pts([{ title: 'Your first screen', text: 'What a customer sees in the first five seconds, with your name and what you do.' }, { title: 'How it feels on a phone', text: 'Tap the call button, open the menu, read a service page. You will know quickly if it is right.' }, { title: 'Your own look', text: 'Your colors, logo and real photos where you have them. We do not show you someone else’s site with your name on it.' }])}</div></section>
 <section class="skyb sec"><div class="wrap"><h2>How to get one</h2>${steps([{ title: 'Meet', text: 'A free consultation, in person or by phone.' }, { title: 'Agree what it covers', text: 'Which page or screens we build for the demo, and when you will have it.' }, { title: 'Open the link', text: 'On your phone, with your partner, at your own speed.' }, { title: 'Decide', text: 'Approve the full build from the written quote, ask for changes, or stop there.' }])}</div></section>
 <section class="sec"><div class="wrap split"><h2>Good to know</h2>${faq(demo)}</div></section>

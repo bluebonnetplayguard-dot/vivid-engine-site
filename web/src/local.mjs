@@ -20,8 +20,8 @@ export const NEW_AREAS = [
 export const LOCAL = {
   beaumont: {
     title: 'Website Designer in Beaumont, TX', h1: 'Website design in Beaumont, Texas',
-    description: 'Websites, apps, SEO and ads for Beaumont businesses. We drive over and plan it with you in person. Starter sites $999, demo previews available.',
-    lead: 'We sit down with you at your business, plan the site together, and can build a demo preview for you to try on your own phone.',
+    description: 'Websites, apps, SEO and ads for Beaumont businesses. We drive over and plan it with you in person. Starter sites $999, free demo previews.',
+    lead: 'We sit down with you at your business, plan the site together, and can build a free demo preview for you to try on your own phone.',
     h2: 'Built around how Beaumont buys',
     intro: [
       'Jefferson County has about 5,600 private business locations, so most customers here have a choice. They look you up on a phone, often between shifts, and call the business that answers first: are you open, do you come to my side of town, and what does it cost.',
@@ -87,8 +87,8 @@ export const LOCAL = {
   },
   'lake-charles': {
     title: 'Website Design in Lake Charles, LA', h1: 'Website design in Lake Charles, Louisiana',
-    description: 'Web designer for Lake Charles businesses: websites, apps, SEO and ads, planned with you in person. Starter sites $999, demo previews available.',
-    lead: 'We drive over, sit down with you, and can build a demo preview of your site before you commit to the full build.',
+    description: 'Web designer for Lake Charles businesses: websites, apps, SEO and ads, planned with you in person. Starter sites $999, free demo previews.',
+    lead: 'We drive over, sit down with you, and can build a free demo preview of your site before you commit to the full build.',
     h2: 'A lot of new businesses are opening here',
     intro: [
       'Calcasieu Parish recorded 1,253 new business filings in the first half of 2026, 216 more than a year before. Economist Loren Scott expects Southwest Louisiana to add about 6,000 jobs in the next two years. New customers are coming, and so is new competition.',
@@ -102,7 +102,7 @@ export const LOCAL = {
     ] },
     faqs: [
       { q: 'Are you a Lake Charles company?', a: 'We are a small, locally owned team based in Tomball, Texas, and we work across Southwest Louisiana. We do not have a Lake Charles office. We come to yours.' },
-      { q: 'Can I see my site before I pay for all of it?', a: 'Ask about a demo preview build. After we meet, we put together a working preview on a private link so you can open it on your own phone and decide.' },
+      { q: 'Can I see my site before I pay for all of it?', a: 'Yes, ask for a free demo preview. After we meet, we put together a working preview on a private link so you can open it on your own phone and decide.' },
       { q: 'Do I need to register my business name before the website?', a: 'It helps. Louisiana trade names are registered with the Louisiana Secretary of State. Settle the name first, then choose a web address that matches it.' },
       { q: 'Who gives free business advice in Lake Charles?', a: 'The Louisiana Small Business Development Center at McNeese offers free, confidential consulting for Allen, Beauregard, Calcasieu, Cameron and Jefferson Davis parishes.' },
     ],

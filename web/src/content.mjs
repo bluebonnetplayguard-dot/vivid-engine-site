@@ -28,7 +28,7 @@ export const DOMAIN_FAQ = { q: 'Who is the domain registered to?', a: 'It depend
 export const FAQS = [...RAWFAQ.slice(0, 9).map(f => ({ q: f.q, a: f.a.replace('Yes — that’s the point. One vendor', 'Yes. One vendor').replace('adds one domain,', 'adds care of one custom domain,').replace('backups, a domain,', 'backups, care of one custom domain,') })),
   DOMAIN_FAQ,
   { q: 'Do you really meet in person?', a: 'Yes. We come to your business anywhere from Greater Houston through Southeast Texas to Southwest Louisiana. The first consultation is free, in person or by phone.' },
-  { q: 'What is a demo preview build?', a: 'After we meet, we can build a working preview of your site on a private link. You open it on your own phone before you approve the full build. We agree at the consultation what the preview covers.' },
+  { q: 'What is a demo preview build?', a: 'After we meet, we can build a working preview of your site on a private link. You open it on your own phone before you approve the full build. The demo preview is free. We agree at the consultation what it covers.' },
 ];
 
 const by = Object.fromEntries(RAW.map(s => [s.slug, s]));
