@@ -16,8 +16,12 @@ export const PACKAGES = [
 export const CARE = { id: 'care', name: 'Website Care', price: 99, billing: 'monthly', tagline: 'We look after the site so you can work.', includes: ['Hosting and SSL certificate', 'Security updates and daily backups', 'Uptime monitoring', 'Up to 1 hour of edits each month'], limit: 'Month to month.' };
 export const APP_PLAN = { id: 'full', name: 'Custom app or portal', price: 3500, startingFrom: true, tagline: 'Built around how you work, quoted after we sit down.', includes: ['Custom web or Google Play app', 'Client portal and secure logins'], limit: 'The final price depends on the written scope.' };
 export const EXTRA_COSTS = 'Your domain name, your mailbox subscription and any paid apps are billed at cost. Your written quote lists them before you say yes.';
+export const usd = n => '$' + n.toLocaleString('en-US');
 const { SERVICES: RAW } = await import(cfg('config/services.ts'));
 const { default: APP } = await import(cfg('data/regional/appDevelopment.js'));
+// The app page's wording still names the old care plans, so it is brought onto the price list above.
+const oldPlans = t => t.replace('Launch & Turnkey Care', 'Launch & Website Care').replace(' (Full Engine)', '')
+  .replace('Basic Care ($49/mo) covers hosting, security updates and backups. Turnkey Care ($99/mo) adds monthly edits, store listing changes, the site assistant and priority support.', `${CARE.name} is ${usd(CARE.price)} a month. It covers hosting, security updates, daily backups, uptime monitoring and up to one hour of edits each month.`);
 
 // seoFaqs.js uses the app's "@/" shortcut, so load a copy with the full path.
 const tmp = fileURLToPath(new URL('./.faqs.tmp.mjs', import.meta.url));
@@ -31,7 +35,6 @@ export const EMAIL = 'info@vividenginesolutions.com';
 // The phone number on the whole site. Change it here only, then rebuild. Text and call, no WhatsApp on this line.
 export const PHONE = '(346) 913-1275';
 export const PHONE_E164 = '+1' + PHONE.replace(/\D/g, '');
-export const usd = n => '$' + n.toLocaleString('en-US');
 
 // The owner asked (Dec 26, 2026) to keep the domain lease plan and its price off the public site. Who holds a domain must still be
 // clear to a customer before they sign, so the public answer points to the written agreement. Do not remove that sentence.
@@ -55,6 +58,8 @@ const pick = (slug, extra = {}) => ({ ...by[slug], ...extra });
 // Left out on purpose: "AI Search & Business Help" needs the old app and database, which are offline.
 export const SERVICES = [
   pick('website-design', { related: ['drone-video', 'custom-ads', 'local-seo'],
+    description: 'Custom websites for small businesses in Greater Houston, SE Texas and SW Louisiana. New Business Launch is $499, with optional care at $99 a month.',
+    priceNote: 'New Business Launch $499, Professional $995, Complete $1,495.',
     steps: [
       { title: 'Free consultation', text: 'We look at your current site if you have one, and at what your customers need to find.' },
       { title: 'Written quote', text: 'You see the pages, the features and the price before any work starts.' },
@@ -65,9 +70,9 @@ export const SERVICES = [
   pick('custom-app-development', { title: 'Custom App Development', h1: 'Custom app development', description: APP.description.replace('SETX & SWLA', 'SE Texas and SW Louisiana'),
     intro: ['Apps built around how your business runs: customer apps, booking, point of sale, client portals and staff tools. Planned with you in person and maintained by the same local team.'],
     points: APP.sections[0].cards.map(c => ({ title: c.title.replace('&', 'and'), text: c.paragraphs[0] })),
-    steps: APP.sections[3].steps.map(([title, text]) => ({ title: title.replace('&', 'and'), text })),
+    steps: APP.sections[3].steps.map(([title, text]) => ({ title: oldPlans(title).replace('&', 'and'), text })),
     priceNote: 'An installable app with a Google Play listing starts at $1,500. Full custom apps start at $3,500.',
-    faqs: APP.faqs.map(([q, a]) => ({ q, a: a.replace(', and larger projects can be financed', '') })), related: ['business-solutions', 'website-design', 'website-maintenance'] }),
+    faqs: APP.faqs.map(([q, a]) => ({ q, a: oldPlans(a).replace(', and larger projects can be financed', '') })), related: ['business-solutions', 'website-design', 'website-maintenance'] }),
   pick('local-seo', { name: 'Local SEO', short: 'Show up when people nearby search for what you do.', title: 'Local SEO for SETX & SWLA Businesses', h1: 'Local SEO',
     description: 'Local SEO for Southeast Texas and Southwest Louisiana businesses: Google Business Profile, useful pages, titles and monthly work. $249 a month.',
     points: [...by['local-seo'].points.slice(0, 2), { title: 'Pages for your towns', text: 'Useful pages for the places you really serve, each with its own details. Never the same page copied ten times.' }, { title: 'Reviews, the right way', text: 'A simple habit and a direct link for asking real customers. No paid or made-up reviews.' }],

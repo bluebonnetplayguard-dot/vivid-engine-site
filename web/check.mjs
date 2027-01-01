@@ -11,6 +11,7 @@ for (const f of files) {
   for (const [k, re] of [['title', /<title>(.*?)<\/title>/], ['desc', /name="description" content="(.*?)"/]]) { const v = h.match(re)?.[1]; if (!v) bad.push(`${f}: no ${k}`); if (seen[k].has(v)) bad.push(`${f}: same ${k} as ${seen[k].get(v)}`); seen[k].set(v, f); if (k === 'desc' && v.length > 170) bad.push(`${f}: description ${v.length} characters`); }
   if (/<img(?![^>]*\salt=)/.test(h)) bad.push(`${f}: picture without alt`);
   if (/undefined|\[object|\bNaN\b|—|lorem|TODO/.test(h.replace(/<script[\s\S]*?<\/script>/g, ''))) bad.push(`${f}: leftover text`);
+  if (/\$49\b|Basic Care|Turnkey Care|Full Engine|Starter site|\$999\b/.test(h)) bad.push(`${f}: old plan name or price`);
   for (const m of h.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)) JSON.parse(m[1]);
   for (const [, u] of h.matchAll(/(?:href|src)="([^"]+)"/g)) {
     if (/^(https?:|mailto:|tel:|sms:|data:)/.test(u)) continue; links++;
