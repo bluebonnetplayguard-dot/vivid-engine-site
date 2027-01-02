@@ -49,7 +49,7 @@ export const FAQS = [
   { q: 'Is there a long-term contract?', a: 'No. Website and app builds are one-time payments, and Website Care runs month to month. Your signed agreement covers how to cancel.' },
   { q: RAWFAQ[8].q, a: RAWFAQ[8].a.replace('Yes — that’s the point. One vendor', 'Yes. One vendor') },
   DOMAIN_FAQ,
-  { q: 'Do you really meet in person?', a: 'Yes. We come to your business anywhere from Greater Houston through Southeast Texas to Southwest Louisiana. The first consultation is free, in person or by phone.' },
+  { q: 'Do you really meet in person?', a: 'Yes. We come to your business anywhere from Greater Houston through Southeast Texas to Southwest Louisiana. We sit down one on one, talk through where you want your business to go, and agree on the time and the details with you before we meet.' },
   { q: 'What is a demo preview build?', a: 'After we meet, we can build a working preview of your site on a private link. You open it on your own phone before you approve the full build. The demo preview is free. We agree at the consultation what it covers.' },
 ];
 
@@ -61,7 +61,7 @@ export const SERVICES = [
     description: 'Custom websites for small businesses in Greater Houston, SE Texas and SW Louisiana. New Business Launch is $499, with optional care at $99 a month.',
     priceNote: 'New Business Launch $499, Professional $995, Complete $1,495.',
     steps: [
-      { title: 'Free consultation', text: 'We look at your current site if you have one, and at what your customers need to find.' },
+      { title: 'We learn your goals', text: 'We look at your current site if you have one, and at what your customers need to find.' },
       { title: 'Written quote', text: 'You see the pages, the features and the price before any work starts.' },
       { title: 'Design and build', text: 'You see it on your own phone as we go and tell us what to change.' },
       { title: 'Launch', text: 'We connect your domain and go live. Monthly care is separate and up to you.' },
@@ -93,7 +93,7 @@ export const SERVICES = [
       { title: 'Labels for machines', text: 'Structured data that states who you are, what you do and where, matching what people see on the page.' },
       { title: 'A monthly check', text: 'We ask the main assistants the questions your customers ask, and show you what they said.' },
     ],
-    priceNote: 'Quoted with local SEO after a free consultation.',
+    priceNote: 'Quoted together with local SEO, in writing.',
     faqs: [
       { q: 'Can you promise that ChatGPT will recommend me?', a: 'No, and be careful with anyone who does. The answers change by person and by day. We can fix what keeps you out and show you what changes.' },
       { q: 'Is GEO different from SEO?', a: 'Mostly it is good SEO done with care. AI search reads many of the same pages, so clear facts and useful pages help in both.' },
@@ -111,7 +111,7 @@ export const SERVICES = [
       { title: 'Calls and forms counted', text: 'You see which ad brought each request, not only how many people clicked.' },
       { title: 'A plain monthly report', text: 'What you spent, what came in, and what we will change next.' },
     ],
-    priceNote: 'Google Ads management is $299 a month plus ad spend. Other platforms are quoted after a free consultation.',
+    priceNote: 'Google Ads management is $299 a month plus ad spend. Other platforms are quoted in writing.',
     faqs: [
       { q: 'How much should I spend on ads?', a: 'Start with an amount you can lose while you learn, for a set number of weeks. We look up what your searches cost in your towns first, and tell you if the numbers do not work.' },
       { q: 'Who owns the ad account?', a: 'You do. It is opened in your business name and stays with you if you stop working with us.' },
@@ -155,7 +155,7 @@ export const svc = slug => SERVICES.find(s => s.slug === slug);
 
 // The old area titles mention AI search, which this site does not offer.
 const AREA_FIX = {
-  houston: { title: 'Website Design, Drone Video & Ads in Houston, TX', description: 'Custom websites, drone video and ads for Houston small businesses, from the Heights to the Energy Corridor. Free consultation, in person or by phone.' },
+  houston: { title: 'Website Design, Drone Video & Ads in Houston, TX', description: 'Custom websites, drone video and ads for Houston small businesses, from the Heights to the Energy Corridor. Free written quotes.' },
   lafayette: { title: 'Lafayette, LA Web Design, Drone Video & Ads', description: 'Custom websites, drone video and ads for Lafayette and Acadiana businesses. Mobile-first sites, online payments and monthly care plans.' },
 };
 AREAS.push(...NEW_AREAS);

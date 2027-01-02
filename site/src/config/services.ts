@@ -21,7 +21,7 @@ export interface Service {
   ownPage: boolean;              // true = rendered from this file at /services/<slug>
   title?: string; description?: string; h1?: string; intro?: string[];
   points?: { title: string; text: string }[];
-  priceNote?: string;            // leave out to show "quoted after a free consultation" (no prices are claimed)
+  priceNote?: string;            // leave out to show "quoted for your job, in writing" (no prices are claimed)
   pricingPath?: string;          // leave out when the service has no pricing page yet
   steps?: { title: string; text: string }[];   // "How it works"
   samples?: ServiceSample[];     // "Recent work": the section stays hidden until at least one is added
@@ -37,7 +37,7 @@ export const SERVICES: Service[] = [
     description: 'Custom, mobile-first websites for small businesses in Greater Houston, SE Texas and SW Louisiana. Sites from $999, with optional monthly care.',
     intro: ['We design and build each site around your business: what customers need to know, what you want them to do, and how you want to look. Every site is built mobile-first and set up so search engines understand it.'],
     points: [
-      { title: 'Planned with you', text: 'We start with a free consultation, in person or by phone, and write down the pages and features before any work starts.' },
+      { title: 'Planned with you', text: 'We talk through your goals first, then write down the pages and features before any work starts.' },
       { title: 'Built to be found', text: 'Page titles, descriptions, structured data and a matching Google Business Profile.' },
       { title: 'Yours to grow', text: 'Add booking, payments, a blog or a client portal when you need them.' },
     ],
@@ -60,7 +60,7 @@ export const SERVICES: Service[] = [
       { title: 'Built into your website', text: 'Use the footage as a homepage video on a new or existing site we build or maintain.' },
     ],
     steps: [
-      { title: 'Free consultation', text: 'Tell us where, when and what the footage is for. We suggest shots and a plan.' },
+      { title: 'Tell us about the shoot', text: 'Where, when and what the footage is for. We suggest shots and a plan.' },
       { title: 'Site and airspace check', text: 'We check the address and the rules for that spot, and give you a written quote.' },
       { title: 'Shoot day', text: 'We fly when the weather is right. If wind or rain moves the date, we reschedule with you.' },
       { title: 'Edit and deliver', text: 'You get edited video and photos, plus versions sized for each place you will use them.' },
@@ -75,7 +75,7 @@ export const SERVICES: Service[] = [
       { q: 'Where do you fly?', a: 'We work across Greater Houston, SE Texas and SW Louisiana. Some spots near airports, heliports and stadiums need extra approval or cannot be flown at all, so we check every address before we quote.' },
       { q: 'What if the weather is bad?', a: 'Drones need calm, dry weather for safe flights and clean footage. We watch the forecast and move the shoot to the next good day with you.' },
       { q: 'Can you turn the footage into ads or a website video?', a: 'Yes. We can edit it into a homepage video, social clips and ad cuts, and use it in a website or ad campaign we build for you.' },
-      { q: 'How much does a drone shoot cost?', a: 'Every shoot is quoted after a free consultation, based on the location, time on site and how much editing you need.' },
+      { q: 'How much does a drone shoot cost?', a: 'Every shoot is quoted in writing, based on the location, time on site and how much editing you need.' },
     ],
     related: ['custom-ads', 'video-production', 'website-design'] },
   { slug: 'custom-ads', path: '/services/custom-ads', ownPage: true, name: 'Custom Ads', nameEs: 'Anuncios personalizados',
@@ -95,7 +95,7 @@ export const SERVICES: Service[] = [
       { title: 'Promotions and seasons', text: 'Ads for sales, holidays, grand openings and events.' },
     ],
     steps: [
-      { title: 'Free consultation', text: 'Your business, your customers, your offer and where you want to advertise.' },
+      { title: 'We learn your goals', text: 'Your business, your customers, your offer and where you want to advertise.' },
       { title: 'Concepts you approve', text: 'We write the copy and design the first ads. Nothing runs until you say so.' },
       { title: 'Every size and format', text: 'Each ad is made in the shapes and lengths every platform asks for.' },
       { title: 'Launch and adjust', text: 'Run them yourself or let us manage them. You always control the ad spend.' },
@@ -109,7 +109,7 @@ export const SERVICES: Service[] = [
       { q: 'Who pays for the ad placement?', a: 'Ad spend goes to the platform, such as Google, Meta or TikTok, from an account in your business name, and you set the budget. Our design and management are quoted separately.' },
       { q: 'Can you match my brand?', a: 'Yes. Send your logo, colors, photos and any past ads, and every new ad will match them.' },
       { q: 'Do you make the video for video ads?', a: 'We can cut ads from footage you already have, or shoot new video and drone footage for them.' },
-      { q: 'How much do custom ads cost?', a: 'Every ad project is quoted after a free consultation, based on how many ads, sizes and platforms you need.' },
+      { q: 'How much do custom ads cost?', a: 'Every ad project is quoted in writing, based on how many ads, sizes and platforms you need.' },
     ],
     related: ['drone-video', 'local-seo', 'website-design'] },
   { slug: 'website-maintenance', path: '/maintenance', ownPage: false, name: 'Website Maintenance', nameEs: 'Mantenimiento web',
@@ -121,7 +121,7 @@ export const SERVICES: Service[] = [
   { slug: 'business-solutions', path: '/services/business-solutions', ownPage: true, name: 'POS, CRM & Business Tools', nameEs: 'Punto de venta y CRM',
     short: 'Custom Square POS and a CRM with calendar sync.',
     title: 'Square POS, CRM and Business Tools', h1: 'POS, CRM and business tools',
-    description: 'Custom point of sale on Square, a CRM with Google Calendar sync, invoicing and inventory for small businesses. Quoted after a free consultation.',
+    description: 'Custom point of sale on Square, a CRM with Google Calendar sync, invoicing and inventory for small businesses. Quoted in writing.',
     intro: ['Run the front counter and the back office from one place. We build on Square for payments, then add the pieces your business needs: client records, jobs, invoices, inventory and bookings.'],
     points: [
       { title: 'Square payments', text: 'In-person and online payments with the processor many local businesses already use.' },

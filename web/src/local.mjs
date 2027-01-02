@@ -146,7 +146,7 @@ export const REGIONS = [
       ['Local, not corporate', COMPARE],
     ],
     faqs: [
-      { q: 'How far do you travel in Southeast Texas?', a: 'Across Jefferson, Orange, Hardin and Chambers counties. The first meeting is free, in person or by phone.' },
+      { q: 'How far do you travel in Southeast Texas?', a: 'Across Jefferson, Orange, Hardin and Chambers counties. We sit down with you at your business, or talk by phone, and plan around your goals.' },
       { q: 'What else do you do besides websites?', a: 'Apps, local SEO, visibility in AI answers, Google and other ad campaigns, drone and ground video, and monthly website care.' },
       { q: 'Can you take over a website someone else built?', a: 'Often, yes. Bring what you have to the first meeting: the web address, who you pay for it, and any logins you know of. We will tell you if it is worth keeping.' },
     ], sources: [TXSOS] },

@@ -15,7 +15,7 @@ export const AREAS: Area[] = [
   {
     slug: 'houston', city: 'Houston', state: 'TX', county: 'Harris County', region: 'Greater Houston', lat: 29.7604, lng: -95.3698,
     title: 'Website Design, Apps & AI Search in Houston, TX',
-    description: 'Custom websites, apps and AI tools for Houston small businesses, from the Heights to the Energy Corridor. Free consultation, in person or by phone.',
+    description: 'Custom websites, apps and AI tools for Houston small businesses, from the Heights to the Energy Corridor. Free written quotes.',
     h2: 'Built for a city where customers compare everything',
     intro: [
       'Houston customers usually find a business on their phone, compare two or three options, and call the one that answers their question fastest. A Houston website has to load quickly on a busy freeway exit, say clearly what you do and where, and make the next step obvious.',
@@ -27,7 +27,7 @@ export const AREAS: Area[] = [
   {
     slug: 'waller', city: 'Waller', state: 'TX', county: 'Waller County', region: 'Greater Houston', lat: 30.0566, lng: -95.9263,
     title: 'Websites & Online Tools for Waller, TX Businesses',
-    description: 'Website design and maintenance for Waller and Waller County businesses along US 290. Simple, fast sites that work on a phone. Free consultation.',
+    description: 'Website design and maintenance for Waller and Waller County businesses along US 290. Simple, fast sites that work on a phone. Free written quotes.',
     h2: 'Small-town reputation, online',
     intro: [
       'In Waller, a lot of business still comes from word of mouth, and the first thing a referred customer does is look you up. A clean, current website with your hours, services and a way to reach you turns that search into a call.',
@@ -51,7 +51,7 @@ export const AREAS: Area[] = [
   {
     slug: 'pearland', city: 'Pearland', state: 'TX', county: 'Brazoria County', region: 'Greater Houston', lat: 29.5636, lng: -95.286,
     title: 'Pearland, TX Website Design & Maintenance',
-    description: 'Custom websites, online payments and Google Business Profile help for Pearland businesses near SH 288. Free consultation, no long-term contract.',
+    description: 'Custom websites, online payments and Google Business Profile help for Pearland businesses near SH 288. Free quotes, no long-term contract.',
     h2: 'A neighborhood business, found by neighbors',
     intro: [
       'Pearland sits just south of Houston along SH 288, and many of its customers live within a few miles of the businesses they choose. A site that shows your service area, reviews and hours clearly, and that matches your Google listing, helps you win those nearby searches.',
